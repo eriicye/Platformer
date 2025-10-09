@@ -3,6 +3,10 @@
 //
 
 #include "Player.h"
+
+#include <cmath>
+#include <thread>
+
 #include "Constants.h"
 
 Player::Player() {
@@ -33,6 +37,48 @@ void Player::loadSprites() {
     }
 }
 
+void Player::updateIdleAnimation() {
+    if (lastPressed == "right") {
+        for (int i = 0; i < 4; i++) {
+            idleSprites[i].setOrigin(sf::Vector2f(0.0f, 0.0f));
+            idleSprites[i].setScale(Constants::SCALE, Constants::SCALE);
+        }
+    }
+
+    if (lastPressed == "left") {
+        for (int i = 0; i < 4; i++) {
+            idleSprites[i].setOrigin(sf::Vector2f(49.5f, 0.0f));
+            idleSprites[i].setScale(-Constants::SCALE, Constants::SCALE);
+        }
+    }
+
+    if (!sf::Keyboard::isKeyPressed(sf::Keyboard::Right) &&
+        !sf::Keyboard::isKeyPressed(sf::Keyboard::Left) &&
+        !sf::Keyboard::isKeyPressed(sf::Keyboard::Up) &&
+        !sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+
+        aniCounter += 0.15;
+
+        if (aniCounter >= 4.0f) {
+            aniCounter = 0.0f;
+        }
+
+        int frame = static_cast<int>(std::floor(aniCounter));
+        currentSprite = idleSprites[frame];
+    }
+}
+
+void Player::updateRunAnimation() {
+    aniCounter += 0.15;
+
+    if (aniCounter >= 6.0f) {
+        aniCounter = 0.0f;
+    }
+
+    int frame = static_cast<int>(std::floor(aniCounter));
+    currentSprite = runSprites[frame];
+}
+
 
 void Player::tick() {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
@@ -45,15 +91,33 @@ void Player::tick() {
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
         xPos -= velocity;
+
+        for (int i = 0; i < 6; i++) {
+            runSprites[i].setOrigin(sf::Vector2f(49.5, 0.0f));
+            runSprites[i].setScale(-Constants::SCALE, Constants::SCALE);
+        }
+
+        updateRunAnimation();
+        lastPressed = "left";
     }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
         xPos += velocity;
+
+        for (int i = 0; i < 6; i++) {
+            runSprites[i].setOrigin(sf::Vector2f(0.0f, 0.0f));
+            runSprites[i].setScale(Constants::SCALE, Constants::SCALE);
+        }
+
+        updateRunAnimation();
+        lastPressed = "right";
     }
 
-    idleSprites[0].setPosition(sf::Vector2f(xPos, yPos));
+    updateIdleAnimation();
+
+    currentSprite.setPosition(sf::Vector2f(xPos, yPos));
 }
 
 void Player::render(sf::RenderWindow& window) {
-    window.draw(idleSprites[0]);
+    window.draw(currentSprite);
 }

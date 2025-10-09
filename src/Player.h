@@ -18,6 +18,9 @@ public:
 private:
     void loadSprites();
 
+    void updateIdleAnimation();
+    void updateRunAnimation();
+
 private:
     sf::Texture runTextures[6];
     sf::Sprite runSprites[6];
@@ -29,6 +32,11 @@ private:
     float yPos = 300;
 
     float velocity = 5;
+
+    sf::Sprite currentSprite = idleSprites[0];
+
+    std::string lastPressed = "right";
+    float aniCounter = 0.2;
 };
 
 

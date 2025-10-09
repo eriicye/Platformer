@@ -19,7 +19,7 @@ public:
     static constexpr const char* fileTypePNG = ".png";
 
     // player
-    static constexpr int SCALE = 2;
+    static constexpr int SCALE = 3;
 };
 
 #endif //CONSTANTS_H
