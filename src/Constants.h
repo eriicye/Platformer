@@ -14,6 +14,12 @@ public:
     static constexpr int FPS = 60;
 
     static constexpr const char* TITLE = "Platformer";
+
+    // sprites
+    static constexpr const char* fileTypePNG = ".png";
+
+    // player
+    static constexpr int SCALE = 3;
 };
 
 #endif //CONSTANTS_H

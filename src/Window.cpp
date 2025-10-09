@@ -4,6 +4,9 @@
 
 #include "Window.h"
 #include "Constants.h"
+#include "Player.h"
+
+Player player;
 
 Window::Window()
     : window(sf::VideoMode(Constants::WIDTH, Constants::HEIGHT),
@@ -14,11 +17,11 @@ Window::Window()
 }
 
 void Window::tick() {
-
+    player.tick();
 }
 
 void Window::render() {
-
+    player.render(window);
 }
 
 void Window::run() {

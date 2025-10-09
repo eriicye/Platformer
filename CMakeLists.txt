@@ -1,6 +1,13 @@
-cmake_minimum_required(VERSION 3.30)
+cmake_minimum_required(VERSION 3.10)
 project(Platformer)
 
-set(CMAKE_CXX_STANDARD 20)
+# Set SFML root path (if necessary)
+set(SFML_DIR "C:/SFML/SFML-2.6.2/lib/cmake/SFML")
 
-add_executable(Platformer main.cpp)
+# Find the SFML package
+find_package(SFML 2.6 REQUIRED system window graphics)
+
+# Add your executable and link SFML libraries
+add_executable(Platformer src/main.cpp src/Constants.h src/Window.h src/Window.cpp src/Player.h src/Player.cpp)
+
+target_link_libraries(Platformer sfml-system sfml-window sfml-graphics)
