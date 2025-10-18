@@ -8,8 +8,8 @@
 struct Constants {
 public:
     // window
-    static constexpr int WIDTH = 1200;
-    static constexpr int HEIGHT = 900;
+    static constexpr int WIDTH = 1216;
+    static constexpr int HEIGHT = 960;
 
     static constexpr int FPS = 60;
 
@@ -19,7 +19,7 @@ public:
     static constexpr const char* fileTypePNG = ".png";
 
     // player
-    static constexpr int SCALE = 3;
+    static constexpr int SCALE = 2.5;
 };
 
 #endif //CONSTANTS_H
