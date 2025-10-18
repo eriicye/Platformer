@@ -17,7 +17,7 @@ void Player::loadSprites() {
 
     // run sprites
     for (int i = 0; i < 6; i++) {
-        if (!runTextures[i].loadFromFile("..//res//player-run-" + std::to_string(i) + Constants::fileTypePNG)) {
+        if (!runTextures[i].loadFromFile("..//res//player//player-run-" + std::to_string(i) + Constants::fileTypePNG)) {
             std::cerr << "Failed to load images" << "\n";
         }
 
@@ -27,7 +27,7 @@ void Player::loadSprites() {
 
     // idle sprites
     for (int i = 0; i < 4; i++) {
-        if (!idleTextures[i].loadFromFile("..//res//player-idle-" + std::to_string(i) + Constants::fileTypePNG)) {
+        if (!idleTextures[i].loadFromFile("..//res//player//player-idle-" + std::to_string(i) + Constants::fileTypePNG)) {
             std::cerr << "Failed to load images" << "\n";
         }
 
