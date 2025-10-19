@@ -12,6 +12,7 @@
 Map::Map() {
     loadSprites();
     loadMap("..//res//levels//level01.txt");
+    initialiseHitbox();
 }
 
 void Map::loadMap(const std::string& fileName) {
@@ -67,8 +68,27 @@ void Map::loadSprites() {
     tiles[2].setColor(sf::Color(255, 255, 255, 0));
     tiles[2].setTextureRect(sf::IntRect(0, 32, 32, 32));
     tiles[2].setScale(Constants::SCALE, Constants::SCALE);
-
 }
+
+void Map::initialiseHitbox() {
+    for (float i = 0; i < 1216; i += 38.0f) { // width
+        for (float j = 0; j < 960; j += 30.0f) { // height
+            mapHitbox = tiles[0].getGlobalBounds();
+
+            mapHitbox.width = i;
+            mapHitbox.height = j;
+
+            hitBox.setPosition(mapHitbox.width, mapHitbox.height);
+            hitBox.setFillColor(sf::Color(255, 255, 255, 0));
+            hitBox.setOutlineThickness(2.0f);
+            hitBox.setOutlineColor(sf::Color::Green);
+            hitBox.setSize(sf::Vector2f(mapHitbox.width, mapHitbox.height));
+
+            hitbox.push_back(hitBox);
+        }
+    }
+}
+
 
 
 void Map::tick() {
@@ -79,6 +99,10 @@ void Map::render(sf::RenderWindow& window) {
     window.draw(backgroundSprite);
 
     for (auto& i : tilesOnScreen) {
+        window.draw(i);
+    }
+
+    for (auto& i : hitbox) {
         window.draw(i);
     }
 }

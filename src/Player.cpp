@@ -83,9 +83,6 @@ void Player::updateRunAnimation() {
 void Player::detectCollision() {
     playerHitbox = currentSprite.getGlobalBounds();
 
-    float amountX = 22;
-    float amountY = 22;
-
     playerHitbox.width -= 37;
     playerHitbox.height -= 28;
     playerHitbox.top += 25;
@@ -93,7 +90,7 @@ void Player::detectCollision() {
 
     hitboxShape.setPosition(playerHitbox.left, playerHitbox.top);
     hitboxShape.setFillColor(sf::Color(255, 255, 255, 0));
-    hitboxShape.setOutlineThickness(3.0f);
+    hitboxShape.setOutlineThickness(2.0f);
     hitboxShape.setOutlineColor(sf::Color::Red);
     hitboxShape.setSize(sf::Vector2f(playerHitbox.width, playerHitbox.height));
 }

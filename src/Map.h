@@ -19,6 +19,8 @@ private:
     void loadSprites();
     void loadMap(const std::string& fileName);
 
+    void initialiseHitbox();
+
 private:
     // levels
     std::fstream level1;
@@ -37,6 +39,12 @@ private:
 
     // tiles on screen
     std::vector<sf::Sprite> tilesOnScreen;
+
+    // collision
+    sf::FloatRect mapHitbox;
+    std::vector<sf::RectangleShape> hitbox;
+
+    sf::RectangleShape hitBox; // debugging
 };
 
 
