@@ -21,6 +21,8 @@ private:
     void updateIdleAnimation();
     void updateRunAnimation();
 
+    void detectCollision();
+
 private:
     sf::Texture runTextures[6];
     sf::Sprite runSprites[6];
@@ -37,6 +39,9 @@ private:
 
     std::string lastPressed = "right";
     float aniCounter = 0.2;
+
+    sf::FloatRect playerHitbox;
+    sf::RectangleShape hitboxShape; // debugging purposes
 };
 
 
