@@ -65,8 +65,8 @@ void Map::loadSprites() {
     tiles[1].setScale(Constants::SCALE, Constants::SCALE);
 
     tiles[2].setColor(sf::Color(255, 255, 255, 0));
-    tiles[1].setTextureRect(sf::IntRect(0, 32, 32, 32));
-    tiles[1].setScale(Constants::SCALE, Constants::SCALE);
+    tiles[2].setTextureRect(sf::IntRect(0, 32, 32, 32));
+    tiles[2].setScale(Constants::SCALE, Constants::SCALE);
 
 }
 

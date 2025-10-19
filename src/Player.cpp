@@ -6,6 +6,7 @@
 
 #include <cmath>
 #include <thread>
+#include <iostream>
 
 #include "Constants.h"
 
@@ -79,8 +80,28 @@ void Player::updateRunAnimation() {
     currentSprite = runSprites[frame];
 }
 
+void Player::detectCollision() {
+    playerHitbox = currentSprite.getGlobalBounds();
+
+    float amountX = 22;
+    float amountY = 22;
+
+    playerHitbox.width -= 37;
+    playerHitbox.height -= 28;
+    playerHitbox.top += 25;
+    playerHitbox.left += 19;
+
+    hitboxShape.setPosition(playerHitbox.left, playerHitbox.top);
+    hitboxShape.setFillColor(sf::Color(255, 255, 255, 0));
+    hitboxShape.setOutlineThickness(3.0f);
+    hitboxShape.setOutlineColor(sf::Color::Red);
+    hitboxShape.setSize(sf::Vector2f(playerHitbox.width, playerHitbox.height));
+}
 
 void Player::tick() {
+    detectCollision();
+
+
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
         yPos -= velocity;
     }
@@ -120,4 +141,6 @@ void Player::tick() {
 
 void Player::render(sf::RenderWindow& window) {
     window.draw(currentSprite);
+
+    window.draw(hitboxShape);
 }
