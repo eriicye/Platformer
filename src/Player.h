@@ -28,8 +28,8 @@ private:
     sf::Texture idleTextures[4];
     sf::Sprite idleSprites[4];
 
-    float xPos = 300;
-    float yPos = 300;
+    float xPos = 60;
+    float yPos = 865;
 
     float velocity = 5;
 
