@@ -8,15 +8,22 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 
+#include "Map.h"
+
+class Map;
+
 class Player {
 public:
     Player();
 
-    void tick();
+    void tick(Map& map);
     void render(sf::RenderWindow& window);
 
 public:
     sf::FloatRect playerHitbox;
+
+    float xPos = 60;
+    float yPos = 400; // 865
 
 private:
     void loadSprites();
@@ -24,7 +31,7 @@ private:
     void updateIdleAnimation();
     void updateRunAnimation();
 
-    void detectCollision();
+    void detectCollision(Map& map);
 
 private:
     sf::Texture runTextures[6];
@@ -33,17 +40,15 @@ private:
     sf::Texture idleTextures[4];
     sf::Sprite idleSprites[4];
 
-    float xPos = 60;
-    float yPos = 865;
-
-    float velocity = 5;
-
     sf::Sprite currentSprite = idleSprites[0];
 
     std::string lastPressed = "right";
     float aniCounter = 0.2;
 
     sf::RectangleShape hitboxShape; // debugging purposes
+
+    float gravity = 0.3;
+    float velocity = 0;
 };
 
 

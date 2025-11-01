@@ -62,7 +62,7 @@ void Map::loadMap(const std::string& fileName) {
 void Map::checkCollision(Player& player) {
     for (auto& tile : tileHitboxes) {
         if (tile.intersects(player.playerHitbox)) {
-            playerCollision = true;
+            // nothing for now
         }
     }
 }
