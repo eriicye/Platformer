@@ -23,7 +23,7 @@ public:
     sf::FloatRect playerHitbox;
 
     float xPos = 60;
-    float yPos = 865; // 865
+    float yPos = 400; // 865
 
 private:
     void loadSprites();
@@ -46,6 +46,9 @@ private:
     float aniCounter = 0.2;
 
     sf::RectangleShape hitboxShape; // debugging purposes
+
+    float gravity = 0.3;
+    float velocity = 0;
 };
 
 

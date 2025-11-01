@@ -102,7 +102,7 @@ void Player::tick(Map& map) {
 
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
-        yPos -= Constants::velocity;
+        yPos -= Constants::velocity + 5;
     }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
@@ -135,6 +135,8 @@ void Player::tick(Map& map) {
 
     if (yPos >= 865) {
         yPos = 865;
+
+        velocity = 0;
     }
 
     if (yPos <= 9) {
@@ -148,6 +150,10 @@ void Player::tick(Map& map) {
     if (xPos >= 1135) {
         xPos = 1135;
     }
+
+    velocity += gravity;
+
+    yPos += velocity;
 
     updateIdleAnimation();
 
