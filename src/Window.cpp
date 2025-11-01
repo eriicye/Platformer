@@ -19,7 +19,7 @@ Window::Window()
 }
 
 void Window::tick() {
-    map.tick();
+    map.tick(player);
     player.tick();
 }
 
