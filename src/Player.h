@@ -15,6 +15,9 @@ public:
     void tick();
     void render(sf::RenderWindow& window);
 
+public:
+    sf::FloatRect playerHitbox;
+
 private:
     void loadSprites();
 
@@ -40,7 +43,6 @@ private:
     std::string lastPressed = "right";
     float aniCounter = 0.2;
 
-    sf::FloatRect playerHitbox;
     sf::RectangleShape hitboxShape; // debugging purposes
 };
 
