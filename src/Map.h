@@ -6,6 +6,8 @@
 
 #include "Player.h"
 
+class Player;
+
 class Map {
 public:
     Map();
@@ -14,7 +16,7 @@ public:
     void render(sf::RenderWindow& window);
 
 public:
-    bool playerCollision = false;
+    bool playerCollision = false; // currently unused
 
 private:
     void loadSprites();

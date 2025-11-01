@@ -9,6 +9,7 @@
 #include <iostream>
 
 #include "Constants.h"
+#include "Map.h"
 
 Player::Player() {
     loadSprites();
@@ -23,6 +24,7 @@ void Player::loadSprites() {
         }
 
         runSprites[i].setTexture(runTextures[i]);
+        runSprites[i].setPosition(sf::Vector2f(xPos, yPos));
         runSprites[i].setScale(sf::Vector2f(Constants::SCALE, Constants::SCALE));
     }
 
@@ -80,7 +82,7 @@ void Player::updateRunAnimation() {
     currentSprite = runSprites[frame];
 }
 
-void Player::detectCollision() {
+void Player::detectCollision(Map& map) {
     playerHitbox = currentSprite.getGlobalBounds();
 
     playerHitbox.width -= 37;
@@ -95,20 +97,20 @@ void Player::detectCollision() {
     hitboxShape.setSize(sf::Vector2f(playerHitbox.width, playerHitbox.height));
 }
 
-void Player::tick() {
-    detectCollision();
+void Player::tick(Map& map) {
+    detectCollision(map);
 
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
-        yPos -= velocity;
+        yPos -= Constants::velocity;
     }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
-        yPos += velocity;
+        yPos += Constants::velocity;
     }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-        xPos -= velocity;
+        xPos -= Constants::velocity;
 
         for (int i = 0; i < 6; i++) {
             runSprites[i].setOrigin(sf::Vector2f(49.5, 0.0f));
@@ -120,7 +122,7 @@ void Player::tick() {
     }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-        xPos += velocity;
+        xPos += Constants::velocity;
 
         for (int i = 0; i < 6; i++) {
             runSprites[i].setOrigin(sf::Vector2f(0.0f, 0.0f));
@@ -129,6 +131,22 @@ void Player::tick() {
 
         updateRunAnimation();
         lastPressed = "right";
+    }
+
+    if (yPos >= 865) {
+        yPos = 865;
+    }
+
+    if (yPos <= 9) {
+        yPos = 9;
+    }
+
+    if (xPos <= -20) {
+        xPos = -20;
+    }
+
+    if (xPos >= 1135) {
+        xPos = 1135;
     }
 
     updateIdleAnimation();

@@ -20,6 +20,8 @@ public:
 
     // player
     static constexpr int SCALE = 2.5;
+
+    static constexpr float velocity = 5;
 };
 
 #endif //CONSTANTS_H

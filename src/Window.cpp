@@ -20,7 +20,7 @@ Window::Window()
 
 void Window::tick() {
     map.tick(player);
-    player.tick();
+    player.tick(map);
 }
 
 void Window::render() {
