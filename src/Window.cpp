@@ -6,9 +6,11 @@
 #include "Constants.h"
 #include "Map.h"
 #include "Player.h"
+#include "Portal.h"
 
 Player player;
 Map map;
+Portal portal;
 
 Window::Window()
     : window(sf::VideoMode(Constants::WIDTH, Constants::HEIGHT),
@@ -21,11 +23,13 @@ Window::Window()
 void Window::tick() {
     map.tick(player);
     player.tick(map);
+    portal.tick();
 }
 
 void Window::render() {
     map.render(window);
     player.render(window);
+    portal.render(window);
 }
 
 void Window::run() {

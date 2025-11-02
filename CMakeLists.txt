@@ -9,6 +9,6 @@ find_package(SFML 2.6 REQUIRED system window graphics)
 
 # Add your executable and link SFML libraries
 add_executable(Platformer src/main.cpp src/Constants.h src/Window.h src/Window.cpp src/Player.h src/Player.cpp
-                src/Map.h src/Map.cpp)
+                src/Map.h src/Map.cpp src/Portal.h src/Portal.cpp)
 
 target_link_libraries(Platformer sfml-system sfml-window sfml-graphics)
