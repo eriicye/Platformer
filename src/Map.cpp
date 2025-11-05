@@ -1,5 +1,6 @@
 #include "Map.h"
 
+#include <float.h>
 #include <iostream>
 #include <fstream>
 
@@ -61,9 +62,31 @@ void Map::loadMap(const std::string& fileName) {
 
 void Map::checkCollision(Player& player) {
     for (auto& tile : tileHitboxes) {
-        if (tile.intersects(player.playerHitbox)) {
-            // nothing for now
-        }
+
+            if (tile.intersects(player.playerHitbox)) {
+                // ground collision detection - y-axis
+                if (player.playerHitbox.top + player.playerHitbox.height >= tile.top) {
+                    player.velocity = 0;
+                    player.yPos -= Constants::velocity - 4;
+                }
+
+                // head collision detection - y-axis
+                if (player.playerHitbox.top <= tile.top + tile.height
+                    && player.playerHitbox.top + player.playerHitbox.height > tile.top + tile.height) {
+
+                    player.yPos += Constants::velocity + 8;
+                }
+
+                // left collision - x-axis
+                if (player.playerHitbox.left <= tile.left + tile.width && player.playerHitbox.left > tile.left) {
+                    player.xPos += Constants::velocity;
+
+                    std::cout << "left collision" << "\n";
+                }
+
+                // TODO CHECK IF THE Y LEVEL IS THE SAME FOR THE COLLISION TILES
+
+            }
     }
 }
 
@@ -97,7 +120,6 @@ void Map::loadSprites() {
     tiles[0].setOrigin(0, 0);
     tiles[1].setOrigin(0, 0);
     tiles[2].setOrigin(0, 0);
-
 }
 
 void Map::tick(Player& player) {
