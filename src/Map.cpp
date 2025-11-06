@@ -3,6 +3,7 @@
 #include <float.h>
 #include <iostream>
 #include <fstream>
+#include <future>
 
 #include "Constants.h"
 #include "Player.h"
@@ -62,7 +63,6 @@ void Map::loadMap(const std::string& fileName) {
 
 void Map::checkCollision(Player& player) {
     for (auto& tile : tileHitboxes) {
-
             if (tile.intersects(player.playerHitbox)) {
                 // ground collision detection - y-axis
                 if (player.playerHitbox.top + player.playerHitbox.height >= tile.top) {
@@ -77,15 +77,7 @@ void Map::checkCollision(Player& player) {
                     player.yPos += Constants::velocity + 8;
                 }
 
-                // left collision - x-axis
-                if (player.playerHitbox.left <= tile.left + tile.width && player.playerHitbox.left > tile.left) {
-                    player.xPos += Constants::velocity;
-
-                    std::cout << "left collision" << "\n";
-                }
-
-                // TODO CHECK IF THE Y LEVEL IS THE SAME FOR THE COLLISION TILES
-
+                // TODO X-AXIS COLLISION
             }
     }
 }
