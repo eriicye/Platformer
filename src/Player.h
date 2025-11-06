@@ -22,8 +22,11 @@ public:
 public:
     sf::FloatRect playerHitbox;
 
-    float xPos = 60;
-    float yPos = 400; // 865
+    float xPos = 60.0f;
+    float yPos = 400.0f; // 865
+
+    float velocity = 0;
+    float gravity = 0.3;
 
 private:
     void loadSprites();
@@ -32,6 +35,8 @@ private:
     void updateRunAnimation();
 
     void detectCollision(Map& map);
+
+    void resetPlayerPosition();
 
 private:
     sf::Texture runTextures[6];
@@ -46,9 +51,6 @@ private:
     float aniCounter = 0.2;
 
     sf::RectangleShape hitboxShape; // debugging purposes
-
-    float gravity = 0.3;
-    float velocity = 0;
 };
 
 

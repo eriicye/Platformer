@@ -16,7 +16,7 @@ public:
     void render(sf::RenderWindow& window);
 
 public:
-    bool playerCollision = false; // currently unused
+    // currently unused
 
 private:
     void loadSprites();

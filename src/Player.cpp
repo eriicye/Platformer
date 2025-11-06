@@ -98,15 +98,13 @@ void Player::detectCollision(Map& map) {
 }
 
 void Player::tick(Map& map) {
-    detectCollision(map);
-
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
+        xPos = 60.0f;
+        yPos = 400.0f;
+    }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
         yPos -= Constants::velocity + 5;
-    }
-
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
-        yPos += Constants::velocity;
     }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
@@ -133,31 +131,34 @@ void Player::tick(Map& map) {
         lastPressed = "right";
     }
 
-    if (yPos >= 865) {
-        yPos = 865;
-
-        velocity = 0;
-    }
+    // if (yPos >= 865) {
+    //     yPos = 865;
+    //
+    //     velocity = 0;
+    // }
 
     if (yPos <= 9) {
         yPos = 9;
     }
 
-    if (xPos <= -20) {
-        xPos = -20;
-    }
+    // if (xPos <= -20) {
+    //     xPos = -20;
+    // }
 
     if (xPos >= 1135) {
         xPos = 1135;
     }
 
     velocity += gravity;
-
     yPos += velocity;
 
     updateIdleAnimation();
 
     currentSprite.setPosition(sf::Vector2f(xPos, yPos));
+
+    detectCollision(map);
+
+    // std::cout << "X: " << xPos << " | " << "Y: " << yPos << "\n";
 }
 
 void Player::render(sf::RenderWindow& window) {
