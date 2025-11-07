@@ -82,7 +82,7 @@ void Player::updateRunAnimation() {
     currentSprite = runSprites[frame];
 }
 
-void Player::detectCollision(Map& map) {
+void Player::detectCollision(Enemy& enemy) {
     playerHitbox = currentSprite.getGlobalBounds();
 
     playerHitbox.width -= 37;
@@ -95,9 +95,16 @@ void Player::detectCollision(Map& map) {
     hitboxShape.setOutlineThickness(2.0f);
     hitboxShape.setOutlineColor(sf::Color::Red);
     hitboxShape.setSize(sf::Vector2f(playerHitbox.width, playerHitbox.height));
+
+    // collision between enemy
+
+    if (playerHitbox.intersects(enemy.enemyHitbox)) {
+        yPos = 865.0f;
+        xPos = 60.0f;
+    }
 }
 
-void Player::tick(Map& map) {
+void Player::tick(Enemy& enemy) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
         xPos = 60.0f;
         yPos = 400.0f;
@@ -156,7 +163,7 @@ void Player::tick(Map& map) {
 
     currentSprite.setPosition(sf::Vector2f(xPos, yPos));
 
-    detectCollision(map);
+    detectCollision(enemy);
 
     // std::cout << "X: " << xPos << " | " << "Y: " << yPos << "\n";
 }

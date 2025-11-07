@@ -4,6 +4,7 @@
 
 #include "Window.h"
 #include "Constants.h"
+#include "Enemy.h"
 #include "Map.h"
 #include "Player.h"
 #include "Portal.h"
@@ -11,6 +12,7 @@
 Player player;
 Map map;
 Portal portal;
+Enemy enemy;
 
 Window::Window()
     : window(sf::VideoMode(Constants::WIDTH, Constants::HEIGHT),
@@ -22,14 +24,16 @@ Window::Window()
 
 void Window::tick() {
     map.tick(player);
-    player.tick(map);
+    player.tick(enemy);
     portal.tick();
+    enemy.tick();
 }
 
 void Window::render() {
     map.render(window);
     player.render(window);
     portal.render(window);
+    enemy.render(window);
 }
 
 void Window::run() {
