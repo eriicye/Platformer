@@ -14,8 +14,13 @@ public:
     void tick();
     void render(sf::RenderWindow& window);
 
+public:
+    sf::FloatRect enemyHitbox;
+
 private:
     void loadSprites();
+
+    void setHitbox();
 
 private:
     float xPos = 408;
@@ -25,6 +30,8 @@ private:
 
     sf::Texture enemyTexture;
     sf::Sprite enemySprite;
+
+    sf::RectangleShape hitboxShape;
 };
 
 

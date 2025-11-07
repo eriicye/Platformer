@@ -19,6 +19,16 @@ void Enemy::loadSprites() {
     enemySprite.setPosition(xPos, yPos);
 }
 
+void Enemy::setHitbox() {
+    enemyHitbox = enemySprite.getGlobalBounds();
+
+    hitboxShape.setPosition(enemyHitbox.left, enemyHitbox.top);
+    hitboxShape.setFillColor(sf::Color(255, 255, 255, 0));
+    hitboxShape.setOutlineThickness(2.0f);
+    hitboxShape.setOutlineColor(sf::Color::Red);
+    hitboxShape.setSize(sf::Vector2f(enemyHitbox.width, enemyHitbox.height));
+}
+
 
 void Enemy::tick() {
     if (xPos >= 408 && !(xPos >= 695)) {
@@ -31,10 +41,14 @@ void Enemy::tick() {
 
     xPos += vel;
     enemySprite.setPosition(xPos, yPos);
+
+    setHitbox();
 }
 
 void Enemy::render(sf::RenderWindow& window) {
     window.draw(enemySprite);
+
+    window.draw(hitboxShape);
 }
 
 
