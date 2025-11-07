@@ -9,6 +9,7 @@
 #include <SFML/Graphics.hpp>
 
 #include "Map.h"
+#include "Enemy.h"
 
 class Map;
 
@@ -16,7 +17,7 @@ class Player {
 public:
     Player();
 
-    void tick(Map& map);
+    void tick(Enemy& enemy);
     void render(sf::RenderWindow& window);
 
 public:
@@ -34,9 +35,7 @@ private:
     void updateIdleAnimation();
     void updateRunAnimation();
 
-    void detectCollision(Map& map);
-
-    void resetPlayerPosition();
+    void detectCollision(Enemy& enemy);
 
 private:
     sf::Texture runTextures[6];
