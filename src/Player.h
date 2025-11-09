@@ -10,6 +10,7 @@
 
 #include "Map.h"
 #include "Enemy.h"
+#include "Portal.h"
 
 class Map;
 
@@ -17,7 +18,7 @@ class Player {
 public:
     Player();
 
-    void tick(Enemy& enemy);
+    void tick(Enemy& enemy, Portal& portal);
     void render(sf::RenderWindow& window);
 
 public:
@@ -35,7 +36,9 @@ private:
     void updateIdleAnimation();
     void updateRunAnimation();
 
-    void detectCollision(Enemy& enemy);
+    void detectCollision(Enemy& enemy, Portal& portal);
+
+    void resetPosition();
 
 private:
     sf::Texture runTextures[6];

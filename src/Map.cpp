@@ -7,8 +7,9 @@
 
 #include "Constants.h"
 #include "Player.h"
+#include "Portal.h"
 
-Map::Map() {
+Map::Map(Portal& portal) : portal(portal) {
 
     // debugging - delete later
     tileCollisionBox.setOutlineColor(sf::Color::Blue);
@@ -16,19 +17,30 @@ Map::Map() {
     tileCollisionBox.setFillColor(sf::Color::Transparent);
 
     loadSprites();
-    loadMap("..//res//levels//level01.txt");
+    loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt");
 }
 
-void Map::loadMap(const std::string& fileName) {
-    std::ifstream level01(fileName);
+void Map::loadMap(const std::string& one, const std::string& two) {
+    std::ifstream file;
+
+
+    if (portal.currentLevel == 1) {
+        file.open(one);
+    }
+
+    else if (portal.currentLevel == 2) {
+        file.open(two);
+    }
 
     float x = 0;
     float y = 0;
 
     std::string line;
     tilesOnScreen.clear();
+    tileHitboxes.clear();
+    hitboxDisplayed.clear();
 
-    while (std::getline(level01, line)) {
+    while (std::getline(file, line)) {
         x = 0;
         for (char i : line) {
             if (i < '0' || i > '9') continue;
@@ -63,16 +75,16 @@ void Map::loadMap(const std::string& fileName) {
 
 void Map::checkCollision(Player& player) {
     for (auto& tile : tileHitboxes) {
-            if (tile.intersects(player.playerHitbox)) {
-                // ground collision detection - y-axis
-                if (player.playerHitbox.top + player.playerHitbox.height >= tile.top) {
-                    player.velocity = 0;
-                    player.yPos -= Constants::velocity - 4;
-                }
+        if (tile.intersects(player.playerHitbox)) {
+            // ground collision detection - y-axis
+            if (player.playerHitbox.top + player.playerHitbox.height >= tile.top) {
+                player.velocity = 0;
+                player.yPos -= Constants::velocity - 4;
+            }
 
                 // head collision detection - y-axis
-                if (player.playerHitbox.top <= tile.top + tile.height
-                    && player.playerHitbox.top + player.playerHitbox.height > tile.top + tile.height) {
+            if (player.playerHitbox.top <= tile.top + tile.height
+                && player.playerHitbox.top + player.playerHitbox.height > tile.top + tile.height) {
 
                     player.yPos += Constants::velocity + 8;
                 }

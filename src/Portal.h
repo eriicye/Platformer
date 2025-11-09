@@ -7,20 +7,35 @@
 
 #include <SFML/Graphics.hpp>
 
+#include "Player.h"
+
+class Player;
+class Map;
+
 class Portal {
 public:
     Portal();
 
-    void tick();
+    void tick(Player& player, Map& map);
     void render(sf::RenderWindow& window);
+
+public:
+    sf::FloatRect portalHitbox;
+
+    int currentLevel = 1;
+    bool nextLevel = false;
 
 private:
     void initialiseSprite();
+
+    void setHitbox();
 
 private:
     sf::Texture portalTexture;
     sf::Sprite portalSprite;
 
+    // debugging
+    sf::RectangleShape hitboxShape;
 };
 
 

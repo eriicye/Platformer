@@ -7,26 +7,27 @@
 #include "Player.h"
 
 class Player;
+class Portal;
 
 class Map {
 public:
-    Map();
+    Map(Portal& portal);
 
     void tick(Player& player);
     void render(sf::RenderWindow& window);
 
 public:
     // currently unused
+    void loadMap(const std::string& one, const std::string& two);
 
 private:
     void loadSprites();
-    void loadMap(const std::string& fileName);
 
     void checkCollision(Player& player);
 
 private:
-    // levels
-    std::fstream level1;
+    // other classes
+    Portal& portal;
 
     // main sprites
     sf::Texture backgroundTexture;
