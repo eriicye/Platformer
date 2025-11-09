@@ -31,6 +31,7 @@ private:
     sf::Texture enemyTexture;
     sf::Sprite enemySprite;
 
+    // debugging
     sf::RectangleShape hitboxShape;
 };
 

@@ -10,6 +10,7 @@
 
 #include "Constants.h"
 #include "Map.h"
+#include "Portal.h"
 
 Player::Player() {
     loadSprites();
@@ -82,7 +83,7 @@ void Player::updateRunAnimation() {
     currentSprite = runSprites[frame];
 }
 
-void Player::detectCollision(Enemy& enemy) {
+void Player::detectCollision(Enemy& enemy, Portal& portal) {
     playerHitbox = currentSprite.getGlobalBounds();
 
     playerHitbox.width -= 37;
@@ -99,12 +100,24 @@ void Player::detectCollision(Enemy& enemy) {
     // collision between enemy
 
     if (playerHitbox.intersects(enemy.enemyHitbox)) {
-        yPos = 865.0f;
-        xPos = 60.0f;
+        resetPosition();
+    }
+
+    // collision between portal
+
+    if (playerHitbox.intersects(portal.portalHitbox)) {
+        portal.nextLevel = true;
+        resetPosition();
     }
 }
 
-void Player::tick(Enemy& enemy) {
+void Player::resetPosition() {
+    yPos = 865.0f;
+    xPos = 60.0f;
+}
+
+
+void Player::tick(Enemy& enemy, Portal& portal) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
         xPos = 60.0f;
         yPos = 400.0f;
@@ -163,7 +176,7 @@ void Player::tick(Enemy& enemy) {
 
     currentSprite.setPosition(sf::Vector2f(xPos, yPos));
 
-    detectCollision(enemy);
+    detectCollision(enemy, portal);
 
     // std::cout << "X: " << xPos << " | " << "Y: " << yPos << "\n";
 }

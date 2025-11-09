@@ -10,8 +10,8 @@
 #include "Portal.h"
 
 Player player;
-Map map;
 Portal portal;
+Map map(portal);
 Enemy enemy;
 
 Window::Window()
@@ -23,9 +23,9 @@ Window::Window()
 }
 
 void Window::tick() {
+    player.tick(enemy, portal);
+    portal.tick(player, map);
     map.tick(player);
-    player.tick(enemy);
-    portal.tick();
     enemy.tick();
 }
 
