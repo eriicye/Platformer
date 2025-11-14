@@ -29,12 +29,12 @@ private:
     // other classes
     Portal& portal;
 
-    // main sprites
+    // sprites
     sf::Texture backgroundTexture;
     sf::Texture tilesetTexture;
+    sf::Texture lavaTexture;
 
     sf::Sprite backgroundSprite;
-    sf::Sprite tilesetSprite;
 
     // individual tiles
     std::vector<sf::Sprite> tiles;

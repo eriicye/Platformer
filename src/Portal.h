@@ -22,7 +22,7 @@ public:
 public:
     sf::FloatRect portalHitbox;
 
-    int currentLevel = 1;
+    int currentLevel = 2;
     bool nextLevel = false;
 
 private:

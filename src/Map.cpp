@@ -23,7 +23,6 @@ Map::Map(Portal& portal) : portal(portal) {
 void Map::loadMap(const std::string& one, const std::string& two) {
     std::ifstream file;
 
-
     if (portal.currentLevel == 1) {
         file.open(one);
     }
@@ -46,7 +45,7 @@ void Map::loadMap(const std::string& one, const std::string& two) {
             if (i < '0' || i > '9') continue;
             int tileIndex = i - '0';
 
-            if (tileIndex == 0 || tileIndex == 1) {
+            if (tileIndex == 0 || tileIndex == 1 || tileIndex == 3) {
                 tiles[tileIndex].setPosition(x - 32, y - 32);
                 tilesOnScreen.push_back(tiles[tileIndex]);
 
@@ -65,7 +64,6 @@ void Map::loadMap(const std::string& one, const std::string& two) {
                 tileCollisionBox.setPosition(tileHitbox.left, tileHitbox.top);
                 hitboxDisplayed.push_back(tileCollisionBox);
             }
-
 
             x += 32;
         }
@@ -96,11 +94,15 @@ void Map::checkCollision(Player& player) {
 
 void Map::loadSprites() {
     if (!tilesetTexture.loadFromFile("..//res//map//tileset.png")) {
-        std::cerr << "Failed to load file";
+        std::cerr << "Failed to load tilset file";
     }
 
     if (!backgroundTexture.loadFromFile("..//res//map//back.png")) {
-        std::cerr << "Failed to load file";
+        std::cerr << "Failed to load background file'";
+    }
+
+    if (!lavaTexture.loadFromFile("..//res//map//lava.png")) {
+        std::cerr << "Failed to load lava file";
     }
 
     backgroundSprite.setTexture(backgroundTexture);
@@ -121,9 +123,14 @@ void Map::loadSprites() {
     // transparent
     tiles[2] = sf::Sprite();
 
+    // lava
+    tiles[3].setTexture(lavaTexture);
+    tiles[3].setScale(32.f / 21.f, 32.f / 12.f);
+
     tiles[0].setOrigin(0, 0);
     tiles[1].setOrigin(0, 0);
     tiles[2].setOrigin(0, 0);
+    tiles[3].setOrigin(0, 0);
 }
 
 void Map::tick(Player& player) {
