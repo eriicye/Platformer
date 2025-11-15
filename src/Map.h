@@ -32,7 +32,6 @@ private:
     // sprites
     sf::Texture backgroundTexture;
     sf::Texture tilesetTexture;
-    sf::Texture lavaTexture;
 
     sf::Sprite backgroundSprite;
 

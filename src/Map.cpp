@@ -48,7 +48,6 @@ void Map::loadMap(const std::string& one, const std::string& two) {
             if (tileIndex == 0 || tileIndex == 1 || tileIndex == 3) {
                 tiles[tileIndex].setPosition(x - 32, y - 32);
                 tilesOnScreen.push_back(tiles[tileIndex]);
-
                 tileHitbox = tiles[tileIndex].getGlobalBounds();
 
                 tileHitbox.width = 32;
@@ -101,10 +100,6 @@ void Map::loadSprites() {
         std::cerr << "Failed to load background file'";
     }
 
-    if (!lavaTexture.loadFromFile("..//res//map//lava.png")) {
-        std::cerr << "Failed to load lava file";
-    }
-
     backgroundSprite.setTexture(backgroundTexture);
     backgroundSprite.setScale(4, 4);
 
@@ -123,14 +118,9 @@ void Map::loadSprites() {
     // transparent
     tiles[2] = sf::Sprite();
 
-    // lava
-    tiles[3].setTexture(lavaTexture);
-    tiles[3].setScale(32.f / 21.f, 32.f / 12.f);
-
     tiles[0].setOrigin(0, 0);
     tiles[1].setOrigin(0, 0);
     tiles[2].setOrigin(0, 0);
-    tiles[3].setOrigin(0, 0);
 }
 
 void Map::tick(Player& player) {
