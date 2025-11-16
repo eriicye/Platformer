@@ -11,15 +11,19 @@
 #include "Map.h"
 #include "Enemy.h"
 #include "Portal.h"
+#include "Lava.h"
 
 class Map;
+class Lava;
 
 class Player {
 public:
     Player();
 
-    void tick(Enemy& enemy, Portal& portal);
+    void tick(Enemy& enemy, Portal& portal, Lava& lava);
     void render(sf::RenderWindow& window);
+
+    void resetPosition();
 
 public:
     sf::FloatRect playerHitbox;
@@ -36,9 +40,7 @@ private:
     void updateIdleAnimation();
     void updateRunAnimation();
 
-    void detectCollision(Enemy& enemy, Portal& portal);
-
-    void resetPosition();
+    void detectCollision(Enemy& enemy, Portal& portal, Lava& lava);
 
 private:
     sf::Texture runTextures[6];
