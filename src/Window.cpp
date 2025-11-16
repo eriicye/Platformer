@@ -25,11 +25,11 @@ Window::Window()
 }
 
 void Window::tick() {
-    player.tick(enemy, portal);
+    player.tick(enemy, portal, lava);
     portal.tick(player, map);
     map.tick(player);
     enemy.tick();
-    lava.tick();
+    lava.tick(player);
 }
 
 void Window::render() {

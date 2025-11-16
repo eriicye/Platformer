@@ -10,10 +10,9 @@
 #include "Constants.h"
 #include "Portal.h"
 
-Lava::Lava(Portal& portal) {
-    this->portal = portal;
-
+Lava::Lava(Portal& portal): portal(portal) {
     loadSprite();
+    setupSprites();
 }
 
 void Lava::loadSprite() {
@@ -29,47 +28,67 @@ void Lava::loadSprite() {
     hitboxShape.setOutlineColor(sf::Color::Yellow);
     hitboxShape.setOutlineThickness(-1.0);
     hitboxShape.setFillColor(sf::Color::Transparent);
-
 }
 
-void Lava::tick() {
+void Lava::setupSprites() {
+    lavaHitboxes.clear();
+    hitboxShapes.clear();
 
-}
 
-void Lava::render(sf::RenderWindow& window) {
     if (portal.currentLevel == 2) {
-        float firstX = 288;
-        float firstY = 488;
-
         for (int i = 0; i < 160; i += 32) {
-            window.draw(lavaSprite);
-
-            lavaHitbox = lavaSprite.getGlobalBounds();
             lavaSprite.setPosition(firstX + i, firstY);
 
+            lavaHitbox = lavaSprite.getGlobalBounds();
 
-            // debugging
+            lavaHitboxes.push_back(lavaHitbox);
+
             hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
             hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-
-            window.draw(hitboxShape);
+            hitboxShapes.push_back(hitboxShape);
         }
 
         float secondX = 288 + 192; // 160 (first 5 sprites) + 32 (tile in between)
 
         for (int i = 0; i < 160; i += 32) {
-            window.draw(lavaSprite);
-
-            lavaHitbox = lavaSprite.getGlobalBounds();
             lavaSprite.setPosition(secondX + i, firstY);
 
-            // debugging
+            lavaHitbox = lavaSprite.getGlobalBounds();
+
+            lavaHitboxes.push_back(lavaHitbox);
+
             hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
             hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-
-            window.draw(hitboxShape);
+            hitboxShapes.push_back(hitboxShape);
         }
+    }
+}
 
+
+void Lava::tick(Player& player) {
+    for (auto& hitbox : lavaHitboxes) {
+        if (player.playerHitbox.intersects(hitbox)) {
+            player.resetPosition();
+        }
+    }
+}
+
+void Lava::render(sf::RenderWindow& window) {
+    for (int i = 0; i < 160; i += 32) {
+        lavaSprite.setPosition(firstX + i, firstY);
+        window.draw(lavaSprite);
+    }
+
+    float secondX = 288 + 192; // 160 (first 5 sprites) + 32 (tile in between)
+
+    for (int i = 0; i < 160; i += 32) {
+        lavaSprite.setPosition(secondX + i, firstY);
+        window.draw(lavaSprite);
+    }
+
+    // debugging
+    for (auto& hitbox : hitboxShapes) {
+        window.draw(hitbox);
     }
 }
 

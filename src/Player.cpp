@@ -11,6 +11,7 @@
 #include "Constants.h"
 #include "Map.h"
 #include "Portal.h"
+#include "Lava.h"
 
 Player::Player() {
     loadSprites();
@@ -83,7 +84,7 @@ void Player::updateRunAnimation() {
     currentSprite = runSprites[frame];
 }
 
-void Player::detectCollision(Enemy& enemy, Portal& portal) {
+void Player::detectCollision(Enemy& enemy, Portal& portal, Lava& lava) {
     playerHitbox = currentSprite.getGlobalBounds();
 
     playerHitbox.width -= 37;
@@ -109,6 +110,9 @@ void Player::detectCollision(Enemy& enemy, Portal& portal) {
         portal.nextLevel = true;
         resetPosition();
     }
+
+    // collision between lava
+
 }
 
 void Player::resetPosition() {
@@ -117,7 +121,7 @@ void Player::resetPosition() {
 }
 
 
-void Player::tick(Enemy& enemy, Portal& portal) {
+void Player::tick(Enemy& enemy, Portal& portal, Lava& lava) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
         xPos = 60.0f;
         yPos = 400.0f;
@@ -176,7 +180,7 @@ void Player::tick(Enemy& enemy, Portal& portal) {
 
     currentSprite.setPosition(sf::Vector2f(xPos, yPos));
 
-    detectCollision(enemy, portal);
+    detectCollision(enemy, portal, lava);
 
     // std::cout << "X: " << xPos << " | " << "Y: " << yPos << "\n";
 }

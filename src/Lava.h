@@ -12,22 +12,29 @@ class Lava {
 public:
     Lava(Portal& portal);
 
-    void tick();
+    void tick(Player& player);
     void render(sf::RenderWindow& window);
 
 private:
     void loadSprite();
+    void setupSprites();
 
 private:
-    Portal portal;
+    float firstX = 288;
+    float firstY = 488;
+
+    Portal& portal;
 
     sf::Texture lavaTexture;
     sf::Sprite lavaSprite;
 
+    // collision
     sf::FloatRect lavaHitbox;
+    std::vector<sf::FloatRect> lavaHitboxes;
 
     // debugging
     sf::RectangleShape hitboxShape;
+    std::vector<sf::RectangleShape> hitboxShapes;
 };
 
 
