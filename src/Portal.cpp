@@ -63,11 +63,15 @@ void Portal::tick(Player& player, Map& map) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1)) {
         currentLevel = 1;
         map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt");
+        resetPos(32, 36);
+        setHitbox();
     }
 
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2)) {
         currentLevel = 2;
         map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt");
+        resetPos(98, 290);
+        setHitbox();
     }
 }
 
