@@ -22,15 +22,18 @@ public:
 public:
     sf::FloatRect portalHitbox;
 
-    int currentLevel = 2;
+    int currentLevel = 1;
     bool nextLevel = false;
 
 private:
     void initialiseSprite();
-
+    void resetPos(int x, int y);
     void setHitbox();
 
 private:
+    int x = 32;
+    int y = 36;
+
     sf::Texture portalTexture;
     sf::Sprite portalSprite;
 

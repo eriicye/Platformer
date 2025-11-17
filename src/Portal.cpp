@@ -19,7 +19,7 @@ void Portal::initialiseSprite() {
     }
 
     portalSprite.setTexture(portalTexture);
-    portalSprite.setPosition(32, 36);
+    portalSprite.setPosition(x, y);
     portalSprite.setScale(sf::Vector2f(Constants::SCALE, Constants::SCALE));
 
     setHitbox();
@@ -35,14 +35,39 @@ void Portal::setHitbox() {
     hitboxShape.setSize(sf::Vector2f(portalHitbox.width, portalHitbox.height));
 }
 
+void Portal::resetPos(int x, int y) {
+    portalSprite.setPosition(x, y);
+}
+
 
 void Portal::tick(Player& player, Map& map) {
     if (nextLevel) {
         currentLevel++;
         nextLevel = false;
+
         map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt");
 
-        std::cout << "Current Level: " << currentLevel << "\n";
+        if (currentLevel == 1) {
+            resetPos(32, 36);
+        }
+
+        if (currentLevel == 2) {
+            resetPos(98, 290);
+        }
+
+        setHitbox();
+    }
+
+    // remove after finished game !
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1)) {
+        currentLevel = 1;
+        map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt");
+    }
+
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2)) {
+        currentLevel = 2;
+        map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt");
     }
 }
 

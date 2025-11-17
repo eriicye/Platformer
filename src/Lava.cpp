@@ -74,21 +74,24 @@ void Lava::tick(Player& player) {
 }
 
 void Lava::render(sf::RenderWindow& window) {
-    for (int i = 0; i < 160; i += 32) {
-        lavaSprite.setPosition(firstX + i, firstY);
-        window.draw(lavaSprite);
-    }
 
-    float secondX = 288 + 192; // 160 (first 5 sprites) + 32 (tile in between)
+    if (portal.currentLevel == 2) {
+        for (int i = 0; i < 160; i += 32) {
+            lavaSprite.setPosition(firstX + i, firstY);
+            window.draw(lavaSprite);
+        }
 
-    for (int i = 0; i < 160; i += 32) {
-        lavaSprite.setPosition(secondX + i, firstY);
-        window.draw(lavaSprite);
-    }
+        float secondX = 288 + 192; // 160 (first 5 sprites) + 32 (tile in between)
 
-    // debugging
-    for (auto& hitbox : hitboxShapes) {
-        window.draw(hitbox);
+        for (int i = 0; i < 160; i += 32) {
+            lavaSprite.setPosition(secondX + i, firstY);
+            window.draw(lavaSprite);
+        }
+
+        // debugging
+        for (auto& hitbox : hitboxShapes) {
+            window.draw(hitbox);
+        }
     }
 }
 
