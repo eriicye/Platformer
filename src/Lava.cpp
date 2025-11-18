@@ -31,44 +31,46 @@ void Lava::loadSprite() {
 }
 
 void Lava::setupSprites() {
+
     lavaHitboxes.clear();
     hitboxShapes.clear();
 
+    for (int i = 0; i < 160; i += 32) {
+        lavaSprite.setPosition(firstX + i, firstY);
 
-    if (portal.currentLevel == 2) {
-        for (int i = 0; i < 160; i += 32) {
-            lavaSprite.setPosition(firstX + i, firstY);
+        lavaHitbox = lavaSprite.getGlobalBounds();
 
-            lavaHitbox = lavaSprite.getGlobalBounds();
+        lavaHitboxes.push_back(lavaHitbox);
 
-            lavaHitboxes.push_back(lavaHitbox);
-
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
+        hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
+        hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
+        hitboxShapes.push_back(hitboxShape);
         }
 
-        float secondX = 288 + 192; // 160 (first 5 sprites) + 32 (tile in between)
+    float secondX = 288 + 192; // 160 (first 5 sprites) + 32 (tile in between)
 
-        for (int i = 0; i < 160; i += 32) {
-            lavaSprite.setPosition(secondX + i, firstY);
+    for (int i = 0; i < 160; i += 32) {
+        lavaSprite.setPosition(secondX + i, firstY);
 
-            lavaHitbox = lavaSprite.getGlobalBounds();
+        lavaHitbox = lavaSprite.getGlobalBounds();
 
-            lavaHitboxes.push_back(lavaHitbox);
+        lavaHitboxes.push_back(lavaHitbox);
 
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
-        }
+        hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
+        hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
+        hitboxShapes.push_back(hitboxShape);
+
     }
 }
 
 
 void Lava::tick(Player& player) {
-    for (auto& hitbox : lavaHitboxes) {
-        if (player.playerHitbox.intersects(hitbox)) {
-            player.resetPosition();
+
+    if (portal.currentLevel == 2) {
+        for (auto& hitbox : lavaHitboxes) {
+            if (player.playerHitbox.intersects(hitbox)) {
+                player.resetPosition();
+            }
         }
     }
 }
