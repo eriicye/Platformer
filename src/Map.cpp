@@ -17,10 +17,13 @@ Map::Map(Portal& portal) : portal(portal) {
     tileCollisionBox.setFillColor(sf::Color::Transparent);
 
     loadSprites();
-    loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt");
+    loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
+        "..//res//levels//level04.txt", "..//res//levels//level05.txt");
 }
 
-void Map::loadMap(const std::string& one, const std::string& two) {
+void Map::loadMap(const std::string& one, const std::string& two,
+    const std::string& three, const std::string& four, const std::string& five) {
+
     std::ifstream file;
 
     if (portal.currentLevel == 1) {
@@ -29,6 +32,18 @@ void Map::loadMap(const std::string& one, const std::string& two) {
 
     else if (portal.currentLevel == 2) {
         file.open(two);
+    }
+
+    else if (portal.currentLevel == 3) {
+        file.open(three);
+    }
+
+    else if (portal.currentLevel == 4) {
+        file.open(four);
+    }
+
+    else if (portal.currentLevel == 5) {
+        file.open(five);
     }
 
     float x = 0;

@@ -18,7 +18,8 @@ public:
 
 public:
     // currently unused
-    void loadMap(const std::string& one, const std::string& two);
+    void loadMap(const std::string& one, const std::string& two, const std::string& three,
+        const std::string& four, const std::string& five);
 
 private:
     void loadSprites();
