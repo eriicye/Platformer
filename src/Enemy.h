@@ -7,11 +7,13 @@
 
 #include <SFML/Graphics.hpp>
 
+#include "Portal.h"
+
 class Enemy {
 public:
     Enemy();
 
-    void tick();
+    void tick(Portal& portal);
     void render(sf::RenderWindow& window);
 
 public:
@@ -33,6 +35,9 @@ private:
 
     // debugging
     sf::RectangleShape hitboxShape;
+
+    bool level1initialised = false;
+    bool level2initialised = false;
 };
 
 

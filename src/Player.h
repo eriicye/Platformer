@@ -15,6 +15,7 @@
 
 class Map;
 class Lava;
+class Enemy;
 
 class Player {
 public:

@@ -30,17 +30,50 @@ void Enemy::setHitbox() {
 }
 
 
-void Enemy::tick() {
-    if (xPos >= 408 && !(xPos >= 695)) {
-        vel = vel;
+void Enemy::tick(Portal& portal) {
+
+    if (portal.currentLevel == 1) {
+        level2initialised = false;;
+
+        if (level1initialised == false) {
+            xPos = 408;
+            yPos = 606;
+
+            level1initialised = true;
+        }
+
+        if (xPos >= 408 && !(xPos >= 695)) {
+            vel = vel;
+        }
+
+        else {
+            vel = -vel;
+        }
     }
 
-    else {
-        vel = -vel;
+    if (portal.currentLevel == 2) {
+        level1initialised = false;
+
+        if (level2initialised == false) {
+            xPos = 955;
+            yPos = 670;
+
+            level2initialised = true;
+        }
+
+        if (xPos >= 955 && xPos < 1140) {
+            vel = vel;
+        }
+
+        else {
+            vel = -vel;
+        }
     }
 
     xPos += vel;
     enemySprite.setPosition(xPos, yPos);
+
+    std::cout << xPos << " | " << yPos << "\n";
 
     setHitbox();
 }

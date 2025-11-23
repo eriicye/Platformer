@@ -28,7 +28,7 @@ void Window::tick() {
     player.tick(enemy, portal, lava);
     portal.tick(player, map);
     map.tick(player);
-    enemy.tick();
+    enemy.tick(portal);
     lava.tick(player);
 }
 
