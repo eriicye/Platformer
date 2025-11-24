@@ -38,6 +38,9 @@ private:
 
     bool level1initialised = false;
     bool level2initialised = false;
+    bool level3initialised = false;
+    bool level4initialised = false;
+    bool level5initialised = false;
 };
 
 
