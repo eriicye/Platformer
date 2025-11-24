@@ -51,7 +51,7 @@ void Enemy::tick(Portal& portal) {
         }
     }
 
-    if (portal.currentLevel == 2) {
+    else if (portal.currentLevel == 2) {
         level1initialised = false;
 
         if (level2initialised == false) {
@@ -70,10 +70,23 @@ void Enemy::tick(Portal& portal) {
         }
     }
 
+    else if (portal.currentLevel == 3) {
+        xPos = 1000;
+        yPos = 1000;
+    }
+
+    else if (portal.currentLevel == 4) {
+        xPos = 1000;
+        yPos = 1000;
+    }
+
+    else if (portal.currentLevel == 5) {
+        xPos = 1000;
+        yPos = 1000;
+    }
+
     xPos += vel;
     enemySprite.setPosition(xPos, yPos);
-
-    std::cout << xPos << " | " << yPos << "\n";
 
     setHitbox();
 }
