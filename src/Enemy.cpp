@@ -80,6 +80,11 @@ void Enemy::tick(Portal& portal) {
         yPos = 1000;
     }
 
+    else if (portal.currentLevel == 5) {
+        xPos = 1000;
+        yPos = 1000;
+    }
+
     xPos += vel;
     enemySprite.setPosition(xPos, yPos);
 
