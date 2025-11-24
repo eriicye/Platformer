@@ -23,6 +23,11 @@ private:
     float firstX = 288;
     float firstY = 488;
 
+    float lvl3X = 512;
+    float lvl4X = 416;
+    float firstLvl5X = 576;
+    float thirdLvl5x = 288;
+
     Portal& portal;
 
     sf::Texture lavaTexture;
