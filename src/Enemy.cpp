@@ -33,7 +33,10 @@ void Enemy::setHitbox() {
 void Enemy::tick(Portal& portal) {
 
     if (portal.currentLevel == 1) {
-        level2initialised = false;;
+        level2initialised = false;
+        level3initialised = false;
+        level4initialised = false;
+        level5initialised = false;
 
         if (level1initialised == false) {
             xPos = 408;
@@ -53,6 +56,9 @@ void Enemy::tick(Portal& portal) {
 
     else if (portal.currentLevel == 2) {
         level1initialised = false;
+        level3initialised = false;
+        level4initialised = false;
+        level5initialised = false;
 
         if (level2initialised == false) {
             xPos = 955;
@@ -71,18 +77,69 @@ void Enemy::tick(Portal& portal) {
     }
 
     else if (portal.currentLevel == 3) {
-        xPos = 1000;
-        yPos = 1000;
+        level1initialised = false;
+        level2initialised = false;
+        level4initialised = false;
+        level5initialised = false;
+
+        if (level3initialised == false) {
+            xPos = 444;
+            yPos = 188;
+
+            level3initialised = true;
+        }
+
+        if (xPos >= 444 && xPos < 727) {
+            vel = vel;
+        }
+
+        else {
+            vel = -vel;
+        }
     }
 
     else if (portal.currentLevel == 4) {
-        xPos = 1000;
-        yPos = 1000;
+        level1initialised = false;
+        level2initialised = false;
+        level3initialised = false;
+        level5initialised = false;
+
+        if (level4initialised == false) {
+            xPos = 444;
+            yPos = 284;
+
+            level4initialised = true;
+        }
+
+        if (xPos >= 444 && xPos < 665) {
+            vel = vel;
+        }
+
+        else {
+            vel = -vel;
+        }
     }
 
     else if (portal.currentLevel == 5) {
-        xPos = 1000;
-        yPos = 1000;
+        level1initialised = false;
+        level2initialised = false;
+        level3initialised = false;
+        level4initialised = false;
+
+        if (level5initialised == false) {
+            xPos = 759;
+            yPos = 350;
+
+            level5initialised = true;
+        }
+
+        if (xPos >= 759 && xPos < 950) {
+            vel = vel;
+        }
+
+        else {
+            vel = -vel;
+        }
     }
 
     xPos += vel;
