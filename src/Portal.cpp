@@ -56,11 +56,11 @@ void Portal::tick(Player& player, Map& map) {
         }
 
         else if (currentLevel == 3) {
-            resetPos(1000, 1000);
+            resetPos(1100, 75);
         }
 
         else if (currentLevel == 4) {
-            resetPos(1000, 1000);
+            resetPos(1140, 322);
         }
 
         else if (currentLevel == 5) {
@@ -92,7 +92,7 @@ void Portal::tick(Player& player, Map& map) {
         currentLevel = 3;
         map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
         "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-        resetPos(1000, 1000);
+        resetPos(1140, 98);
         setHitbox();
     }
 
@@ -100,7 +100,7 @@ void Portal::tick(Player& player, Map& map) {
         currentLevel = 4;
         map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
         "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-        resetPos(1000, 1000);
+        resetPos(1140, 322);
         setHitbox();
     }
 
@@ -108,7 +108,7 @@ void Portal::tick(Player& player, Map& map) {
         currentLevel = 5;
         map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
         "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-        resetPos(1000, 1000);
+        resetPos(340, 98);
         setHitbox();
     }
 }
