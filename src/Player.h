@@ -12,6 +12,7 @@
 #include "Enemy.h"
 #include "Portal.h"
 #include "Lava.h"
+#include "MovingPlatforms.h"
 
 class Map;
 class Lava;
@@ -21,7 +22,7 @@ class Player {
 public:
     Player();
 
-    void tick(Enemy& enemy, Portal& portal, Lava& lava);
+    void tick(Enemy& enemy, Portal& portal);
     void render(sf::RenderWindow& window);
 
     void resetPosition();
@@ -41,7 +42,7 @@ private:
     void updateIdleAnimation();
     void updateRunAnimation();
 
-    void detectCollision(Enemy& enemy, Portal& portal, Lava& lava);
+    void detectCollision(Enemy& enemy, Portal& portal);
 
 private:
     sf::Texture runTextures[6];

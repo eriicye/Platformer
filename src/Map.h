@@ -8,12 +8,13 @@
 
 class Player;
 class Portal;
+class MovingPlatforms;
 
 class Map {
 public:
     Map(Portal& portal);
 
-    void tick(Player& player);
+    void tick(Player& player, MovingPlatforms& movingPlatforms);
     void render(sf::RenderWindow& window);
 
 public:
@@ -24,7 +25,7 @@ public:
 private:
     void loadSprites();
 
-    void checkCollision(Player& player);
+    void checkCollision(Player& player, MovingPlatforms& movingPlatforms);
 
 private:
     // other classes

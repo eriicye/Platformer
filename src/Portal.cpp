@@ -48,27 +48,53 @@ void Portal::tick(Player& player, Map& map) {
         "..//res//levels//level04.txt", "..//res//levels//level05.txt");
 
         if (currentLevel == 1) {
+            currentLevel = 1;
+            map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
+            "..//res//levels//level04.txt", "..//res//levels//level05.txt");
             resetPos(32, 36);
+            setHitbox();
         }
 
         else if (currentLevel == 2) {
+            currentLevel = 2;
+            map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
+            "..//res//levels//level04.txt", "..//res//levels//level05.txt");
             resetPos(98, 290);
+            setHitbox();
         }
 
         else if (currentLevel == 3) {
-            resetPos(1100, 75);
+            currentLevel = 3;
+            map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
+            "..//res//levels//level04.txt", "..//res//levels//level05.txt");
+            resetPos(1140, 98);
+            setHitbox();
         }
 
         else if (currentLevel == 4) {
+            currentLevel = 4;
+            map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
+            "..//res//levels//level04.txt", "..//res//levels//level05.txt");
             resetPos(1140, 322);
+            setHitbox();
         }
 
         else if (currentLevel == 5) {
-            resetPos(1000, 1000);
+            currentLevel = 5;
+            map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
+            "..//res//levels//level04.txt", "..//res//levels//level05.txt");
+            resetPos(340, 98);
+            setHitbox();
+        }
+
+        else if (currentLevel == 6) {
+            exit(0);
         }
 
         setHitbox();
     }
+
+    std::cout << "Current Level: " << currentLevel << "\n";
 
     // remove after finished game !
 
