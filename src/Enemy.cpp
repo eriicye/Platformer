@@ -24,7 +24,7 @@ void Enemy::setHitbox() {
 
     hitboxShape.setPosition(enemyHitbox.left, enemyHitbox.top);
     hitboxShape.setFillColor(sf::Color(255, 255, 255, 0));
-    hitboxShape.setOutlineThickness(2.0f);
+    hitboxShape.setOutlineThickness(-2.0f);
     hitboxShape.setOutlineColor(sf::Color::Red);
     hitboxShape.setSize(sf::Vector2f(enemyHitbox.width, enemyHitbox.height));
 }

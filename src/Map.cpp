@@ -85,9 +85,10 @@ void Map::loadMap(const std::string& one, const std::string& two,
     }
 }
 
-void Map::checkCollision(Player& player) {
+void Map::checkCollision(Player& player, MovingPlatforms& movingPlatforms) {
     for (auto& tile : tileHitboxes) {
         if (tile.intersects(player.playerHitbox)) {
+
             // ground collision detection - y-axis
             if (player.playerHitbox.top + player.playerHitbox.height >= tile.top) {
                 player.velocity = 0;
@@ -104,11 +105,27 @@ void Map::checkCollision(Player& player) {
                 // TODO X-AXIS COLLISION
             }
     }
+
+    if (movingPlatforms.movingHitbox.intersects(player.playerHitbox) ||
+        movingPlatforms.movingHitbox2.intersects(player.playerHitbox)) {
+        if (player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox.top ||
+            player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox2.top) {
+            player.velocity = 0;
+            player.yPos -= Constants::velocity - 4;
+        }
+    }
+
+    if (movingPlatforms.movingHitbox3.intersects(player.playerHitbox)) {
+        if (player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox3.top) {
+            player.velocity = 0;
+            player.yPos -= Constants::velocity - 2.5;
+        }
+    }
 }
 
 void Map::loadSprites() {
     if (!tilesetTexture.loadFromFile("..//res//map//tileset.png")) {
-        std::cerr << "Failed to load tilset file";
+        std::cerr << "Failed to load tileset file";
     }
 
     if (!backgroundTexture.loadFromFile("..//res//map//back.png")) {
@@ -138,8 +155,8 @@ void Map::loadSprites() {
     tiles[2].setOrigin(0, 0);
 }
 
-void Map::tick(Player& player) {
-    checkCollision(player);
+void Map::tick(Player& player, MovingPlatforms& movingPlatforms) {
+    checkCollision(player, movingPlatforms);
 }
 
 void Map::render(sf::RenderWindow& window) {

@@ -12,6 +12,7 @@
 #include "Map.h"
 #include "Portal.h"
 #include "Lava.h"
+#include "MovingPlatforms.h"
 
 Player::Player() {
     loadSprites();
@@ -84,7 +85,7 @@ void Player::updateRunAnimation() {
     currentSprite = runSprites[frame];
 }
 
-void Player::detectCollision(Enemy& enemy, Portal& portal, Lava& lava) {
+void Player::detectCollision(Enemy& enemy, Portal& portal) {
     playerHitbox = currentSprite.getGlobalBounds();
 
     playerHitbox.width -= 37;
@@ -111,8 +112,6 @@ void Player::detectCollision(Enemy& enemy, Portal& portal, Lava& lava) {
         resetPosition();
     }
 
-    // collision between lava
-
 }
 
 void Player::resetPosition() {
@@ -121,7 +120,7 @@ void Player::resetPosition() {
 }
 
 
-void Player::tick(Enemy& enemy, Portal& portal, Lava& lava) {
+void Player::tick(Enemy& enemy, Portal& portal) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
         xPos = 60.0f;
         yPos = 400.0f;
@@ -155,19 +154,17 @@ void Player::tick(Enemy& enemy, Portal& portal, Lava& lava) {
         lastPressed = "right";
     }
 
-    // if (yPos >= 865) {
-    //     yPos = 865;
-    //
-    //     velocity = 0;
-    // }
+    if (yPos >= 1100) {
+        resetPosition();
+    }
 
     if (yPos <= 9) {
         yPos = 9;
     }
 
-    // if (xPos <= -20) {
-    //     xPos = -20;
-    // }
+    if (xPos <= -20) {
+        xPos = -20;
+    }
 
     if (xPos >= 1135) {
         xPos = 1135;
@@ -180,7 +177,7 @@ void Player::tick(Enemy& enemy, Portal& portal, Lava& lava) {
 
     currentSprite.setPosition(sf::Vector2f(xPos, yPos));
 
-    detectCollision(enemy, portal, lava);
+    detectCollision(enemy, portal);
 
     // std::cout << "X: " << xPos << " | " << "Y: " << yPos << "\n";
 }

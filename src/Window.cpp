@@ -7,6 +7,7 @@
 #include "Enemy.h"
 #include "Lava.h"
 #include "Map.h"
+#include "MovingPlatforms.h"
 #include "Player.h"
 #include "Portal.h"
 
@@ -15,6 +16,7 @@ Portal portal;
 Map map(portal);
 Enemy enemy;
 Lava lava(portal);
+MovingPlatforms movingPlatforms(portal);
 
 Window::Window()
     : window(sf::VideoMode(Constants::WIDTH, Constants::HEIGHT),
@@ -25,11 +27,12 @@ Window::Window()
 }
 
 void Window::tick() {
-    player.tick(enemy, portal, lava);
+    player.tick(enemy, portal);
     portal.tick(player, map);
-    map.tick(player);
+    map.tick(player, movingPlatforms);
     enemy.tick(portal);
     lava.tick(player);
+    movingPlatforms.tick();
 }
 
 void Window::render() {
@@ -38,6 +41,7 @@ void Window::render() {
     portal.render(window);
     enemy.render(window);
     lava.render(window);
+    movingPlatforms.render(window);
 }
 
 void Window::run() {
