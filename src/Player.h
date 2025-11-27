@@ -26,6 +26,7 @@ public:
     void render(sf::RenderWindow& window);
 
     void resetPosition();
+    void updateHitbox();
 
 public:
     sf::FloatRect playerHitbox;
