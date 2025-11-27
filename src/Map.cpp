@@ -95,7 +95,7 @@ void Map::checkCollision(Player& player, MovingPlatforms& movingPlatforms) {
                 player.yPos -= Constants::velocity - 4;
             }
 
-                // head collision detection - y-axis
+            // head collision detection - y-axis
             if (player.playerHitbox.top <= tile.top + tile.height
                 && player.playerHitbox.top + player.playerHitbox.height > tile.top + tile.height) {
 

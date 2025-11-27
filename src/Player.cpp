@@ -85,6 +85,19 @@ void Player::updateRunAnimation() {
     currentSprite = runSprites[frame];
 }
 
+void Player::updateHitbox() {
+    playerHitbox = currentSprite.getGlobalBounds();
+
+    playerHitbox.width -= 37;
+    playerHitbox.height -= 28;
+    playerHitbox.top += 25;
+    playerHitbox.left += 19;
+
+    hitboxShape.setPosition(playerHitbox.left, playerHitbox.top);
+    hitboxShape.setSize(sf::Vector2f(playerHitbox.width, playerHitbox.height));
+}
+
+
 void Player::detectCollision(Enemy& enemy, Portal& portal) {
     playerHitbox = currentSprite.getGlobalBounds();
 
@@ -128,6 +141,7 @@ void Player::tick(Enemy& enemy, Portal& portal) {
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
         yPos -= Constants::velocity + 5;
+        updateHitbox();
     }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
@@ -137,6 +151,8 @@ void Player::tick(Enemy& enemy, Portal& portal) {
             runSprites[i].setOrigin(sf::Vector2f(49.5, 0.0f));
             runSprites[i].setScale(-Constants::SCALE, Constants::SCALE);
         }
+
+        updateHitbox();
 
         updateRunAnimation();
         lastPressed = "left";
@@ -149,6 +165,8 @@ void Player::tick(Enemy& enemy, Portal& portal) {
             runSprites[i].setOrigin(sf::Vector2f(0.0f, 0.0f));
             runSprites[i].setScale(Constants::SCALE, Constants::SCALE);
         }
+
+        updateHitbox();
 
         updateRunAnimation();
         lastPressed = "right";
@@ -178,8 +196,6 @@ void Player::tick(Enemy& enemy, Portal& portal) {
     currentSprite.setPosition(sf::Vector2f(xPos, yPos));
 
     detectCollision(enemy, portal);
-
-    // std::cout << "X: " << xPos << " | " << "Y: " << yPos << "\n";
 }
 
 void Player::render(sf::RenderWindow& window) {
