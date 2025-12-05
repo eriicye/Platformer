@@ -93,8 +93,6 @@ void Player::updateHitbox() {
     playerHitbox.top += 25;
     playerHitbox.left += 19;
 
-    hitboxShape.setPosition(playerHitbox.left, playerHitbox.top);
-    hitboxShape.setSize(sf::Vector2f(playerHitbox.width, playerHitbox.height));
 }
 
 
@@ -105,12 +103,6 @@ void Player::detectCollision(Enemy& enemy, Portal& portal) {
     playerHitbox.height -= 28;
     playerHitbox.top += 25;
     playerHitbox.left += 19;
-
-    hitboxShape.setPosition(playerHitbox.left, playerHitbox.top);
-    hitboxShape.setFillColor(sf::Color(255, 255, 255, 0));
-    hitboxShape.setOutlineThickness(2.0f);
-    hitboxShape.setOutlineColor(sf::Color::Red);
-    hitboxShape.setSize(sf::Vector2f(playerHitbox.width, playerHitbox.height));
 
     // collision between enemy
 
@@ -200,6 +192,4 @@ void Player::tick(Enemy& enemy, Portal& portal) {
 
 void Player::render(sf::RenderWindow& window) {
     window.draw(currentSprite);
-
-    window.draw(hitboxShape);
 }

@@ -37,9 +37,6 @@ private:
     sf::FloatRect lavaHitbox;
     std::vector<sf::FloatRect> lavaHitboxes;
 
-    // debugging
-    sf::RectangleShape hitboxShape;
-    std::vector<sf::RectangleShape> hitboxShapes;
 };
 
 

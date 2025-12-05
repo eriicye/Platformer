@@ -28,19 +28,6 @@ void MovingPlatforms::setupSprite() {
     platformSprite3.setTexture(platformTexture);
     platformSprite3.setTextureRect(sf::IntRect(0, 0, 32, 32));
     platformSprite3.setScale(Constants::SCALE, Constants::SCALE);
-
-    // debug
-    hitboxShape.setOutlineColor(sf::Color::Blue);
-    hitboxShape.setOutlineThickness(-1.0);
-    hitboxShape.setFillColor(sf::Color::Transparent);
-
-    hitboxShape2.setOutlineColor(sf::Color::Blue);
-    hitboxShape2.setOutlineThickness(-1.0);
-    hitboxShape2.setFillColor(sf::Color::Transparent);
-
-    hitboxShape3.setOutlineColor(sf::Color::Blue);
-    hitboxShape3.setOutlineThickness(-1.0);
-    hitboxShape3.setFillColor(sf::Color::Transparent);
 }
 
 void MovingPlatforms::tick() {
@@ -94,12 +81,6 @@ void MovingPlatforms::setHitbox() {
     movingHitbox.height /= 2;
     movingHitbox.width /= 2;
 
-    hitboxShape.setPosition(movingHitbox.left, movingHitbox.top);
-    hitboxShape.setFillColor(sf::Color(255, 255, 255, 0));
-    hitboxShape.setOutlineThickness(-2.0f);
-    hitboxShape.setOutlineColor(sf::Color::Blue);
-    hitboxShape.setSize(sf::Vector2f(movingHitbox.width, movingHitbox.height));
-
     movingHitbox2 = platformSprite2.getGlobalBounds();
 
     movingHitbox2.left += 32;
@@ -107,24 +88,12 @@ void MovingPlatforms::setHitbox() {
     movingHitbox2.height /= 2;
     movingHitbox2.width /= 2;
 
-    hitboxShape2.setPosition(movingHitbox2.left, movingHitbox2.top);
-    hitboxShape2.setFillColor(sf::Color(255, 255, 255, 0));
-    hitboxShape2.setOutlineThickness(-2.0f);
-    hitboxShape2.setOutlineColor(sf::Color::Blue);
-    hitboxShape2.setSize(sf::Vector2f(movingHitbox2.width, movingHitbox2.height));
-
     movingHitbox3 = platformSprite3.getGlobalBounds();
 
     movingHitbox3.left += 32;
     movingHitbox3.top += 32;
     movingHitbox3.height /= 2;
     movingHitbox3.width /= 2;
-
-    hitboxShape3.setPosition(movingHitbox3.left, movingHitbox3.top);
-    hitboxShape3.setFillColor(sf::Color(255, 255, 255, 0));
-    hitboxShape3.setOutlineThickness(-2.0f);
-    hitboxShape3.setOutlineColor(sf::Color::Blue);
-    hitboxShape3.setSize(sf::Vector2f(movingHitbox3.width, movingHitbox3.height));
 }
 
 void MovingPlatforms::render(sf::RenderWindow& window) {
@@ -132,13 +101,9 @@ void MovingPlatforms::render(sf::RenderWindow& window) {
         window.draw(platformSprite);
         window.draw(platformSprite2);
 
-        window.draw(hitboxShape);
-        window.draw(hitboxShape2);
     }
 
     if (portal.currentLevel == 5) {
         window.draw(platformSprite3);
-
-        window.draw(hitboxShape3);
     }
 }

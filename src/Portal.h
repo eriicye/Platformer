@@ -36,9 +36,6 @@ private:
 
     sf::Texture portalTexture;
     sf::Sprite portalSprite;
-
-    // debugging
-    sf::RectangleShape hitboxShape;
 };
 
 
