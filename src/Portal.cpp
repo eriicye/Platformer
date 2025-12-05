@@ -27,12 +27,6 @@ void Portal::initialiseSprite() {
 
 void Portal::setHitbox() {
     portalHitbox = portalSprite.getGlobalBounds();
-
-    hitboxShape.setPosition(portalHitbox.left, portalHitbox.top);
-    hitboxShape.setFillColor(sf::Color(255, 255, 255, 0));
-    hitboxShape.setOutlineThickness(2.0f);
-    hitboxShape.setOutlineColor(sf::Color::Red);
-    hitboxShape.setSize(sf::Vector2f(portalHitbox.width, portalHitbox.height));
 }
 
 void Portal::resetPos(int x, int y) {
@@ -59,7 +53,7 @@ void Portal::tick(Player& player, Map& map) {
             currentLevel = 2;
             map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
             "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-            resetPos(98, 290);
+            resetPos(98, 292);
             setHitbox();
         }
 
@@ -67,7 +61,7 @@ void Portal::tick(Player& player, Map& map) {
             currentLevel = 3;
             map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
             "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-            resetPos(1140, 98);
+            resetPos(1140, 100);
             setHitbox();
         }
 
@@ -75,7 +69,7 @@ void Portal::tick(Player& player, Map& map) {
             currentLevel = 4;
             map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
             "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-            resetPos(1140, 322);
+            resetPos(1140, 324);
             setHitbox();
         }
 
@@ -83,7 +77,7 @@ void Portal::tick(Player& player, Map& map) {
             currentLevel = 5;
             map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
             "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-            resetPos(340, 98);
+            resetPos(340, 100);
             setHitbox();
         }
 
@@ -93,56 +87,10 @@ void Portal::tick(Player& player, Map& map) {
 
         setHitbox();
     }
-
-    std::cout << "Current Level: " << currentLevel << "\n";
-
-    // remove after finished game !
-
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1)) {
-        currentLevel = 1;
-        map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
-        "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-        resetPos(32, 36);
-        setHitbox();
-    }
-
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2)) {
-        currentLevel = 2;
-        map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
-        "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-        resetPos(98, 290);
-        setHitbox();
-    }
-
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3)) {
-        currentLevel = 3;
-        map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
-        "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-        resetPos(1140, 98);
-        setHitbox();
-    }
-
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num4)) {
-        currentLevel = 4;
-        map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
-        "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-        resetPos(1140, 322);
-        setHitbox();
-    }
-
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num5)) {
-        currentLevel = 5;
-        map.loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
-        "..//res//levels//level04.txt", "..//res//levels//level05.txt");
-        resetPos(340, 98);
-        setHitbox();
-    }
 }
 
 void Portal::render(sf::RenderWindow& window) {
     window.draw(portalSprite);
-
-    window.draw(hitboxShape);
 }
 
 

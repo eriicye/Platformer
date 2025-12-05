@@ -10,12 +10,6 @@
 #include "Portal.h"
 
 Map::Map(Portal& portal) : portal(portal) {
-
-    // debugging - delete later
-    tileCollisionBox.setOutlineColor(sf::Color::Blue);
-    tileCollisionBox.setOutlineThickness(-1.0);
-    tileCollisionBox.setFillColor(sf::Color::Transparent);
-
     loadSprites();
     loadMap("..//res//levels//level01.txt", "..//res//levels//level02.txt", "..//res//levels//level03.txt",
         "..//res//levels//level04.txt", "..//res//levels//level05.txt");
@@ -52,7 +46,6 @@ void Map::loadMap(const std::string& one, const std::string& two,
     std::string line;
     tilesOnScreen.clear();
     tileHitboxes.clear();
-    hitboxDisplayed.clear();
 
     while (std::getline(file, line)) {
         x = 0;
@@ -72,11 +65,6 @@ void Map::loadMap(const std::string& one, const std::string& two,
                 tileHitbox.top += 32;
 
                 tileHitboxes.push_back(tileHitbox);
-
-                // debugging
-                tileCollisionBox.setSize(sf::Vector2f(tileHitbox.width, tileHitbox.height));
-                tileCollisionBox.setPosition(tileHitbox.left, tileHitbox.top);
-                hitboxDisplayed.push_back(tileCollisionBox);
             }
 
             x += 32;
@@ -106,19 +94,23 @@ void Map::checkCollision(Player& player, MovingPlatforms& movingPlatforms) {
             }
     }
 
-    if (movingPlatforms.movingHitbox.intersects(player.playerHitbox) ||
+    if (portal.currentLevel == 3) {
+        if (movingPlatforms.movingHitbox.intersects(player.playerHitbox) ||
         movingPlatforms.movingHitbox2.intersects(player.playerHitbox)) {
-        if (player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox.top ||
-            player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox2.top) {
-            player.velocity = 0;
-            player.yPos -= Constants::velocity - 4;
+            if (player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox.top ||
+                player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox2.top) {
+                player.velocity = 0;
+                player.yPos -= Constants::velocity - 4;
+                }
         }
     }
 
-    if (movingPlatforms.movingHitbox3.intersects(player.playerHitbox)) {
-        if (player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox3.top) {
-            player.velocity = 0;
-            player.yPos -= Constants::velocity - 2.5;
+    if (portal.currentLevel == 5) {
+        if (movingPlatforms.movingHitbox3.intersects(player.playerHitbox)) {
+            if (player.playerHitbox.top + player.playerHitbox.height >= movingPlatforms.movingHitbox3.top) {
+                player.velocity = 0;
+                player.yPos -= Constants::velocity - 2.5;
+            }
         }
     }
 }
@@ -164,9 +156,5 @@ void Map::render(sf::RenderWindow& window) {
 
     for (auto& tile : tilesOnScreen) {
         window.draw(tile);
-    }
-
-    for (auto& box : hitboxDisplayed) {
-        window.draw(box);
     }
 }

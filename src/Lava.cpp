@@ -24,16 +24,10 @@ void Lava::loadSprite() {
     lavaSprite.setTextureRect(sf::IntRect(0, 0, 32, 24));
     lavaSprite.setOrigin(0, 0);
 
-    // debugging
-    hitboxShape.setOutlineColor(sf::Color::Yellow);
-    hitboxShape.setOutlineThickness(-1.0);
-    hitboxShape.setFillColor(sf::Color::Transparent);
 }
 
 void Lava::setupSprites() {
-
     lavaHitboxes.clear();
-    hitboxShapes.clear();
 }
 
 
@@ -47,7 +41,6 @@ void Lava::tick(Player& player) {
 
 void Lava::render(sf::RenderWindow& window) {
     if (portal.currentLevel == 2) {
-        hitboxShapes.clear();
         lavaHitboxes.clear();
 
         for (int i = 0; i < 160; i += 32) {
@@ -56,11 +49,6 @@ void Lava::render(sf::RenderWindow& window) {
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
-
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
-
             window.draw(lavaSprite);
         }
 
@@ -72,22 +60,12 @@ void Lava::render(sf::RenderWindow& window) {
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
-
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
-
             window.draw(lavaSprite);
         }
 
-        // debugging
-        for (auto& hitbox : hitboxShapes) {
-            window.draw(hitbox);
-        }
     }
 
     else if (portal.currentLevel == 3) {
-        hitboxShapes.clear();
         lavaHitboxes.clear();
 
         for (int i = 0; i < 320; i += 32) {
@@ -96,21 +74,12 @@ void Lava::render(sf::RenderWindow& window) {
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
-
             window.draw(lavaSprite);
         }
 
-        // debugging
-        for (auto& hitbox : hitboxShapes) {
-            window.draw(hitbox);
-        }
     }
 
     else if (portal.currentLevel == 4) {
-        hitboxShapes.clear();
         lavaHitboxes.clear();
 
         for (int i = 0; i < 382; i += 32) {
@@ -119,21 +88,11 @@ void Lava::render(sf::RenderWindow& window) {
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
-
             window.draw(lavaSprite);
-        }
-
-        // debugging
-        for (auto& hitbox : hitboxShapes) {
-            window.draw(hitbox);
         }
     }
 
     else if (portal.currentLevel == 5) {
-        hitboxShapes.clear();
         lavaHitboxes.clear();
 
         for (int i = 0; i < 128; i += 32) {
@@ -141,10 +100,6 @@ void Lava::render(sf::RenderWindow& window) {
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
-
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
 
             window.draw(lavaSprite);
         }
@@ -157,10 +112,6 @@ void Lava::render(sf::RenderWindow& window) {
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
-
             window.draw(lavaSprite);
         }
 
@@ -172,9 +123,6 @@ void Lava::render(sf::RenderWindow& window) {
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
 
             window.draw(lavaSprite);
         }
@@ -187,16 +135,7 @@ void Lava::render(sf::RenderWindow& window) {
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            hitboxShape.setSize(sf::Vector2f(lavaHitbox.width, lavaHitbox.height));
-            hitboxShape.setPosition(lavaHitbox.left, lavaHitbox.top);
-            hitboxShapes.push_back(hitboxShape);
-
             window.draw(lavaSprite);
-        }
-
-        // debugging
-        for (auto& hitbox : hitboxShapes) {
-            window.draw(hitbox);
         }
     }
 }

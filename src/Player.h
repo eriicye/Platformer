@@ -57,7 +57,6 @@ private:
     std::string lastPressed = "right";
     float aniCounter = 0.2;
 
-    sf::RectangleShape hitboxShape; // debugging purposes
 };
 
 

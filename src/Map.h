@@ -47,9 +47,6 @@ private:
     sf::FloatRect tileHitbox;
     std::vector<sf::FloatRect> tileHitboxes;
 
-    // debugging
-    sf::RectangleShape tileCollisionBox;
-    std::vector<sf::RectangleShape> hitboxDisplayed;
 };
 
 

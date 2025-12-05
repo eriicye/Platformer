@@ -33,8 +33,6 @@ private:
     sf::Texture enemyTexture;
     sf::Sprite enemySprite;
 
-    // debugging
-    sf::RectangleShape hitboxShape;
 
     bool level1initialised = false;
     bool level2initialised = false;

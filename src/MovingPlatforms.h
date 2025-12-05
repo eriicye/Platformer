@@ -48,10 +48,6 @@ private:
     float vel2 = 1;
     float vel3 = -1;
 
-    // debug
-    sf::RectangleShape hitboxShape;
-    sf::RectangleShape hitboxShape2;
-    sf::RectangleShape hitboxShape3;
 };
 
 
