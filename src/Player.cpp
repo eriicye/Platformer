@@ -126,11 +126,6 @@ void Player::resetPosition() {
 
 
 void Player::tick(Enemy& enemy, Portal& portal) {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
-        xPos = 60.0f;
-        yPos = 400.0f;
-    }
-
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
         yPos -= Constants::velocity + 5;
         updateHitbox();
