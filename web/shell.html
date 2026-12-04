@@ -27,7 +27,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 1rem;
+        padding: 0.5rem;
       }
 
       #spinner { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 1rem 0; }
@@ -45,6 +45,10 @@
 
       progress { width: 16rem; height: 6px; margin-bottom: 1rem; }
 
+      .credit { font-size: 0.85rem; color: #8a93a3; margin: 0.9rem 0 0; }
+      .credit a { color: #38bdf8; text-decoration: none; }
+      .credit a:hover { text-decoration: underline; }
+
       /* The canvas itself must not get a border or padding, or Emscripten's mouse coordinates drift. */
       canvas.emscripten {
         display: block;
@@ -52,6 +56,13 @@
         padding: 0;
         margin: 0;
         background-color: black;
+
+        /* Scale the 1216x960 game to fit the window, keeping its aspect ratio. The 4rem leaves room for the
+           padding and credit line. `!important` beats any inline size the runtime sets on the canvas. */
+        aspect-ratio: 1216 / 960;
+        height: auto !important;
+        width: min(calc(100vw - 1rem), calc((100vh - 4rem) * 1216 / 960)) !important;
+        width: min(calc(100vw - 1rem), calc((100dvh - 4rem) * 1216 / 960)) !important; /* mobile browsers with dynamic toolbars */
       }
     </style>
   </head>
@@ -64,6 +75,8 @@
     <progress value="0" max="100" id="progress" hidden></progress>
 
     <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+
+    <p class="credit">Game by <a href="https://github.com/eriicye" target="_blank" rel="noopener">Eric Ye</a></p>
 
     <!-- Zancle's runtime prints to the `output` element if it exists; kept hidden, text still goes to the browser console. -->
     <textarea id="output" hidden></textarea>
