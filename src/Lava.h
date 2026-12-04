@@ -5,7 +5,14 @@
 #ifndef LAVA_H
 #define LAVA_H
 
-#include <SFML/Graphics.hpp>
+#include <vector>
+
+#include "Zancle/Geometry/Rect2.hpp"
+#include "Zancle/Graphics/RenderWindow.hpp"
+#include "Zancle/Graphics/Sprite.hpp"
+#include "Zancle/Graphics/Texture.hpp"
+
+#include "Assets.h"
 #include "Portal.h"
 
 class Lava {
@@ -13,7 +20,7 @@ public:
     Lava(Portal& portal);
 
     void tick(Player& player);
-    void render(sf::RenderWindow& window);
+    void render(za::RenderWindow& window);
 
 private:
     void loadSprite();
@@ -30,12 +37,12 @@ private:
 
     Portal& portal;
 
-    sf::Texture lavaTexture;
-    sf::Sprite lavaSprite;
+    za::Texture lavaTexture = loadTexture("map/lava.png");
+    za::Sprite lavaSprite{};
 
     // collision
-    sf::FloatRect lavaHitbox;
-    std::vector<sf::FloatRect> lavaHitboxes;
+    za::Rect2f lavaHitbox;
+    std::vector<za::Rect2f> lavaHitboxes;
 
 };
 

@@ -5,7 +5,6 @@
 #include "Lava.h"
 
 #include <iostream>
-#include <thread>
 
 #include "Constants.h"
 #include "Portal.h"
@@ -16,14 +15,7 @@ Lava::Lava(Portal& portal): portal(portal) {
 }
 
 void Lava::loadSprite() {
-    if (!lavaTexture.loadFromFile("..//res//map//lava.png")) {
-        std::cerr << "Failed to load lava file" << "\n";
-    }
-
-    lavaSprite.setTexture(lavaTexture);
-    lavaSprite.setTextureRect(sf::IntRect(0, 0, 32, 24));
-    lavaSprite.setOrigin(0, 0);
-
+    lavaSprite = za::Sprite{.textureRect = {{0.f, 0.f}, {32.f, 24.f}}};
 }
 
 void Lava::setupSprites() {
@@ -39,28 +31,28 @@ void Lava::tick(Player& player) {
     }
 }
 
-void Lava::render(sf::RenderWindow& window) {
+void Lava::render(za::RenderWindow& window) {
     if (portal.currentLevel == 2) {
         lavaHitboxes.clear();
 
         for (int i = 0; i < 160; i += 32) {
-            lavaSprite.setPosition(firstX + i, firstY);
+            lavaSprite.position = {firstX + i, firstY};
 
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
-            window.draw(lavaSprite);
+            window.draw(lavaSprite, {.texture = &lavaTexture});
         }
 
         float secondX = 288 + 192; // 160 (first 5 sprites) + 32 (tile in between)
 
         for (int i = 0; i < 160; i += 32) {
-            lavaSprite.setPosition(secondX + i, firstY);
+            lavaSprite.position = {secondX + i, firstY};
 
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
-            window.draw(lavaSprite);
+            window.draw(lavaSprite, {.texture = &lavaTexture});
         }
 
     }
@@ -69,12 +61,12 @@ void Lava::render(sf::RenderWindow& window) {
         lavaHitboxes.clear();
 
         for (int i = 0; i < 320; i += 32) {
-            lavaSprite.setPosition(lvl3X + i, 712);
+            lavaSprite.position = {lvl3X + i, 712.f};
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            window.draw(lavaSprite);
+            window.draw(lavaSprite, {.texture = &lavaTexture});
         }
 
     }
@@ -83,12 +75,12 @@ void Lava::render(sf::RenderWindow& window) {
         lavaHitboxes.clear();
 
         for (int i = 0; i < 382; i += 32) {
-            lavaSprite.setPosition(lvl4X + i, 552);
+            lavaSprite.position = {lvl4X + i, 552.f};
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            window.draw(lavaSprite);
+            window.draw(lavaSprite, {.texture = &lavaTexture});
         }
     }
 
@@ -96,46 +88,46 @@ void Lava::render(sf::RenderWindow& window) {
         lavaHitboxes.clear();
 
         for (int i = 0; i < 128; i += 32) {
-            lavaSprite.setPosition(firstLvl5X + i, 744);
+            lavaSprite.position = {firstLvl5X + i, 744.f};
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            window.draw(lavaSprite);
+            window.draw(lavaSprite, {.texture = &lavaTexture});
         }
 
         float secondLvl5X = 576 + 160; // 128 * 4 + 32
 
         for (int i = 0; i < 128; i += 32) {
-            lavaSprite.setPosition(secondLvl5X + i, 744);
+            lavaSprite.position = {secondLvl5X + i, 744.f};
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            window.draw(lavaSprite);
+            window.draw(lavaSprite, {.texture = &lavaTexture});
         }
 
         // top lava
 
         for (int i = 0; i < 128; i += 32) {
-            lavaSprite.setPosition(thirdLvl5x + i, 456);
+            lavaSprite.position = {thirdLvl5x + i, 456.f};
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
 
 
-            window.draw(lavaSprite);
+            window.draw(lavaSprite, {.texture = &lavaTexture});
         }
 
         float fourthLvl5X = 288 + 160; // 128 * 4 + 32
 
         for (int i = 0; i < 128; i += 32) {
-            lavaSprite.setPosition(fourthLvl5X + i, 456);
+            lavaSprite.position = {fourthLvl5X + i, 456.f};
             lavaHitbox = lavaSprite.getGlobalBounds();
 
             lavaHitboxes.push_back(lavaHitbox);
 
-            window.draw(lavaSprite);
+            window.draw(lavaSprite, {.texture = &lavaTexture});
         }
     }
 }

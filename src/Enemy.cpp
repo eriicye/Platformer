@@ -11,12 +11,7 @@ Enemy::Enemy() {
 }
 
 void Enemy::loadSprites() {
-    if (!enemyTexture.loadFromFile("..//res//map//blob.png")) {
-        std::cerr << "Failed to load blob image";
-    }
-
-    enemySprite.setTexture(enemyTexture);
-    enemySprite.setPosition(xPos, yPos);
+    enemySprite = za::Sprite{.position = {xPos, yPos}, .textureRect = enemyTexture.getRect()};
 }
 
 void Enemy::setHitbox() {
@@ -138,13 +133,13 @@ void Enemy::tick(Portal& portal) {
     }
 
     xPos += vel;
-    enemySprite.setPosition(xPos, yPos);
+    enemySprite.position = {xPos, yPos};
 
     setHitbox();
 }
 
-void Enemy::render(sf::RenderWindow& window) {
-    window.draw(enemySprite);
+void Enemy::render(za::RenderWindow& window) {
+    window.draw(enemySprite, {.texture = &enemyTexture});
 }
 
 

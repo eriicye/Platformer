@@ -5,8 +5,12 @@
 #ifndef PORTAL_H
 #define PORTAL_H
 
-#include <SFML/Graphics.hpp>
+#include "Zancle/Geometry/Rect2.hpp"
+#include "Zancle/Graphics/RenderWindow.hpp"
+#include "Zancle/Graphics/Sprite.hpp"
+#include "Zancle/Graphics/Texture.hpp"
 
+#include "Assets.h"
 #include "Player.h"
 
 class Player;
@@ -17,10 +21,10 @@ public:
     Portal();
 
     void tick(Player& player, Map& map);
-    void render(sf::RenderWindow& window);
+    void render(za::RenderWindow& window);
 
 public:
-    sf::FloatRect portalHitbox;
+    za::Rect2f portalHitbox;
 
     int currentLevel = 1;
     bool nextLevel = false;
@@ -34,8 +38,8 @@ private:
     int x = 32;
     int y = 36;
 
-    sf::Texture portalTexture;
-    sf::Sprite portalSprite;
+    za::Texture portalTexture = loadTexture("map/portal.png");
+    za::Sprite portalSprite{};
 };
 
 

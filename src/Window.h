@@ -5,7 +5,15 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
-#include <SFML/Graphics.hpp>
+#include "Zancle/Chrono/Clock.hpp"
+#include "Zancle/Graphics/RenderWindow.hpp"
+
+#include "Enemy.h"
+#include "Lava.h"
+#include "Map.h"
+#include "MovingPlatforms.h"
+#include "Player.h"
+#include "Portal.h"
 
 class Window {
 public:
@@ -18,10 +26,17 @@ private:
     void render();
 
 private:
-    sf::RenderWindow window;
+    // Declaration order matters: the window (and its GL context) must exist before any texture is loaded,
+    // and the portal must exist before the objects that hold a reference to it.
+    za::RenderWindow window;
+    za::Clock clock;
 
-    sf::Event event;
-    sf::Clock clock;
+    Portal portal;
+    Player player;
+    Map map;
+    Enemy enemy;
+    Lava lava;
+    MovingPlatforms movingPlatforms;
 };
 
 

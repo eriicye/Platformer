@@ -5,8 +5,12 @@
 #ifndef MOVINGPLATFORMS_H
 #define MOVINGPLATFORMS_H
 
-#include <SFML/Graphics.hpp>
+#include "Zancle/Geometry/Rect2.hpp"
+#include "Zancle/Graphics/RenderWindow.hpp"
+#include "Zancle/Graphics/Sprite.hpp"
+#include "Zancle/Graphics/Texture.hpp"
 
+#include "Assets.h"
 #include "Portal.h"
 
 class MovingPlatforms {
@@ -14,13 +18,13 @@ public:
     MovingPlatforms(Portal& portal);
 
     void tick();
-    void render(sf::RenderWindow& window);
+    void render(za::RenderWindow& window);
 
 public:
     // hitbox
-    sf::FloatRect movingHitbox;
-    sf::FloatRect movingHitbox2;
-    sf::FloatRect movingHitbox3;
+    za::Rect2f movingHitbox;
+    za::Rect2f movingHitbox2;
+    za::Rect2f movingHitbox3;
 
 private:
     void setupSprite();
@@ -29,11 +33,11 @@ private:
 private:
     Portal& portal;
 
-    sf::Texture platformTexture;
-    sf::Sprite platformSprite;
+    za::Texture platformTexture = loadTexture("map/tileset.png");
+    za::Sprite platformSprite{};
 
-    sf::Sprite platformSprite2;
-    sf::Sprite platformSprite3;
+    za::Sprite platformSprite2{};
+    za::Sprite platformSprite3{};
 
     float x = 650;
     float y = 640;

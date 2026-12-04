@@ -13,26 +13,18 @@ MovingPlatforms::MovingPlatforms(Portal& portal) : portal(portal){
 }
 
 void MovingPlatforms::setupSprite() {
-    if (!platformTexture.loadFromFile("..//res//map//tileset.png")) {
-        std::cerr << "Failed to load in tileset" << "\n";
-    }
+    // all three platforms use the grass tile of the tileset
+    const za::Sprite platform{.scale = {Constants::SCALE_F, Constants::SCALE_F},
+                              .textureRect = {{0.f, 0.f}, {32.f, 32.f}}};
 
-    platformSprite.setTexture(platformTexture);
-    platformSprite.setTextureRect(sf::IntRect(0, 0, 32, 32));
-    platformSprite.setScale(Constants::SCALE, Constants::SCALE);
-
-    platformSprite2.setTexture(platformTexture);
-    platformSprite2.setTextureRect(sf::IntRect(0, 0, 32, 32));
-    platformSprite2.setScale(Constants::SCALE, Constants::SCALE);
-
-    platformSprite3.setTexture(platformTexture);
-    platformSprite3.setTextureRect(sf::IntRect(0, 0, 32, 32));
-    platformSprite3.setScale(Constants::SCALE, Constants::SCALE);
+    platformSprite = platform;
+    platformSprite2 = platform;
+    platformSprite3 = platform;
 }
 
 void MovingPlatforms::tick() {
     if (portal.currentLevel == 3) {
-        platformSprite.setPosition(sf::Vector2f(x, y));
+        platformSprite.position = {x, y};
 
         if (x <= 480) {
             vel = 1;
@@ -42,7 +34,7 @@ void MovingPlatforms::tick() {
             vel = -1;
         }
 
-        platformSprite2.setPosition(sf::Vector2f(x2, y2));
+        platformSprite2.position = {x2, y2};
 
         if (x2 <= 736) {
             vel2 = 1;
@@ -57,7 +49,7 @@ void MovingPlatforms::tick() {
     }
 
     if (portal.currentLevel == 5) {
-        platformSprite3.setPosition(x3, y3);
+        platformSprite3.position = {x3, y3};
 
         if (y3 <= 150) {
             vel3 = 1;
@@ -76,34 +68,34 @@ void MovingPlatforms::tick() {
 void MovingPlatforms::setHitbox() {
     movingHitbox = platformSprite.getGlobalBounds();
 
-    movingHitbox.left += 32;
-    movingHitbox.top += 32;
-    movingHitbox.height /= 2;
-    movingHitbox.width /= 2;
+    movingHitbox.position.x += 32;
+    movingHitbox.position.y += 32;
+    movingHitbox.size.y /= 2;
+    movingHitbox.size.x /= 2;
 
     movingHitbox2 = platformSprite2.getGlobalBounds();
 
-    movingHitbox2.left += 32;
-    movingHitbox2.top += 32;
-    movingHitbox2.height /= 2;
-    movingHitbox2.width /= 2;
+    movingHitbox2.position.x += 32;
+    movingHitbox2.position.y += 32;
+    movingHitbox2.size.y /= 2;
+    movingHitbox2.size.x /= 2;
 
     movingHitbox3 = platformSprite3.getGlobalBounds();
 
-    movingHitbox3.left += 32;
-    movingHitbox3.top += 32;
-    movingHitbox3.height /= 2;
-    movingHitbox3.width /= 2;
+    movingHitbox3.position.x += 32;
+    movingHitbox3.position.y += 32;
+    movingHitbox3.size.y /= 2;
+    movingHitbox3.size.x /= 2;
 }
 
-void MovingPlatforms::render(sf::RenderWindow& window) {
+void MovingPlatforms::render(za::RenderWindow& window) {
     if (portal.currentLevel == 3) {
-        window.draw(platformSprite);
-        window.draw(platformSprite2);
+        window.draw(platformSprite, {.texture = &platformTexture});
+        window.draw(platformSprite2, {.texture = &platformTexture});
 
     }
 
     if (portal.currentLevel == 5) {
-        window.draw(platformSprite3);
+        window.draw(platformSprite3, {.texture = &platformTexture});
     }
 }

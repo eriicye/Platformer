@@ -6,7 +6,13 @@
 #define PLAYER_H
 
 #include <iostream>
-#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
+
+#include "Zancle/Geometry/Rect2.hpp"
+#include "Zancle/Graphics/RenderWindow.hpp"
+#include "Zancle/Graphics/Sprite.hpp"
+#include "Zancle/Graphics/Texture.hpp"
 
 #include "Map.h"
 #include "Enemy.h"
@@ -23,13 +29,13 @@ public:
     Player();
 
     void tick(Enemy& enemy, Portal& portal);
-    void render(sf::RenderWindow& window);
+    void render(za::RenderWindow& window);
 
     void resetPosition();
     void updateHitbox();
 
 public:
-    sf::FloatRect playerHitbox;
+    za::Rect2f playerHitbox;
 
     float xPos = 60.0f;
     float yPos = 400.0f; // 865
@@ -46,13 +52,17 @@ private:
     void detectCollision(Enemy& enemy, Portal& portal);
 
 private:
-    sf::Texture runTextures[6];
-    sf::Sprite runSprites[6];
+    // Textures are stored in vectors (filled once, in loadSprites) because za::Texture has no empty state.
+    // They are never resized afterwards, so pointers into them stay valid.
+    std::vector<za::Texture> runTextures;
+    za::Sprite runSprites[6]{};
 
-    sf::Texture idleTextures[4];
-    sf::Sprite idleSprites[4];
+    std::vector<za::Texture> idleTextures;
+    za::Sprite idleSprites[4]{};
 
-    sf::Sprite currentSprite = idleSprites[0];
+    // Sprites no longer know their texture, so remember which one goes with the current sprite.
+    za::Sprite currentSprite{};
+    const za::Texture* currentTexture = nullptr;
 
     std::string lastPressed = "right";
     float aniCounter = 0.2;
