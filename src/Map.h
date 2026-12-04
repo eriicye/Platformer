@@ -1,9 +1,16 @@
 #ifndef MAP_H
 #define MAP_H
 
-#include <SFML/Graphics.hpp>
 #include <fstream>
+#include <string>
+#include <vector>
 
+#include "Zancle/Geometry/Rect2.hpp"
+#include "Zancle/Graphics/RenderWindow.hpp"
+#include "Zancle/Graphics/Sprite.hpp"
+#include "Zancle/Graphics/Texture.hpp"
+
+#include "Assets.h"
 #include "Player.h"
 
 class Player;
@@ -15,7 +22,7 @@ public:
     Map(Portal& portal);
 
     void tick(Player& player, MovingPlatforms& movingPlatforms);
-    void render(sf::RenderWindow& window);
+    void render(za::RenderWindow& window);
 
 public:
     // currently unused
@@ -31,21 +38,22 @@ private:
     // other classes
     Portal& portal;
 
-    // sprites
-    sf::Texture backgroundTexture;
-    sf::Texture tilesetTexture;
+    // textures (za::Texture has no empty state, so they are loaded where they are declared)
+    za::Texture backgroundTexture = loadTexture("map/back.png");
+    za::Texture tilesetTexture = loadTexture("map/tileset.png");
 
-    sf::Sprite backgroundSprite;
+    // sprites
+    za::Sprite backgroundSprite{};
 
     // individual tiles
-    std::vector<sf::Sprite> tiles;
+    std::vector<za::Sprite> tiles;
 
     // tiles on screen
-    std::vector<sf::Sprite> tilesOnScreen;
+    std::vector<za::Sprite> tilesOnScreen;
 
     // collision
-    sf::FloatRect tileHitbox;
-    std::vector<sf::FloatRect> tileHitboxes;
+    za::Rect2f tileHitbox;
+    std::vector<za::Rect2f> tileHitboxes;
 
 };
 

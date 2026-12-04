@@ -5,8 +5,12 @@
 #ifndef ENEMY_H
 #define ENEMY_H
 
-#include <SFML/Graphics.hpp>
+#include "Zancle/Geometry/Rect2.hpp"
+#include "Zancle/Graphics/RenderWindow.hpp"
+#include "Zancle/Graphics/Sprite.hpp"
+#include "Zancle/Graphics/Texture.hpp"
 
+#include "Assets.h"
 #include "Portal.h"
 
 class Enemy {
@@ -14,10 +18,10 @@ public:
     Enemy();
 
     void tick(Portal& portal);
-    void render(sf::RenderWindow& window);
+    void render(za::RenderWindow& window);
 
 public:
-    sf::FloatRect enemyHitbox;
+    za::Rect2f enemyHitbox;
 
 private:
     void loadSprites();
@@ -30,8 +34,8 @@ private:
 
     float vel = 1;
 
-    sf::Texture enemyTexture;
-    sf::Sprite enemySprite;
+    za::Texture enemyTexture = loadTexture("map/blob.png");
+    za::Sprite enemySprite{};
 
 
     bool level1initialised = false;

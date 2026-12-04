@@ -5,9 +5,12 @@
 #include "Player.h"
 
 #include <cmath>
-#include <thread>
 #include <iostream>
+#include <string>
 
+#include "Zancle/Window/Keyboard.hpp"
+
+#include "Assets.h"
 #include "Constants.h"
 #include "Map.h"
 #include "Portal.h"
@@ -19,49 +22,53 @@ Player::Player() {
 }
 
 void Player::loadSprites() {
+    constexpr float scale = Constants::SCALE_F;
 
     // run sprites
-    for (int i = 0; i < 6; i++) {
-        if (!runTextures[i].loadFromFile("..//res//player//player-run-" + std::to_string(i) + Constants::fileTypePNG)) {
-            std::cerr << "Failed to load images" << "\n";
-        }
+    runTextures.reserve(6);
 
-        runSprites[i].setTexture(runTextures[i]);
-        runSprites[i].setPosition(sf::Vector2f(xPos, yPos));
-        runSprites[i].setScale(sf::Vector2f(Constants::SCALE, Constants::SCALE));
+    for (int i = 0; i < 6; i++) {
+        runTextures.push_back(loadTexture("player/player-run-" + std::to_string(i) + Constants::fileTypePNG));
+
+        runSprites[i] = za::Sprite{.position = {xPos, yPos},
+                                   .scale = {scale, scale},
+                                   .textureRect = runTextures[i].getRect()};
     }
 
     // idle sprites
-    for (int i = 0; i < 4; i++) {
-        if (!idleTextures[i].loadFromFile("..//res//player//player-idle-" + std::to_string(i) + Constants::fileTypePNG)) {
-            std::cerr << "Failed to load images" << "\n";
-        }
+    idleTextures.reserve(4);
 
-        idleSprites[i].setTexture(idleTextures[i]);
-        idleSprites[i].setPosition(sf::Vector2f(xPos, yPos));
-        idleSprites[i].setScale(sf::Vector2f(Constants::SCALE, Constants::SCALE));
+    for (int i = 0; i < 4; i++) {
+        idleTextures.push_back(loadTexture("player/player-idle-" + std::to_string(i) + Constants::fileTypePNG));
+
+        idleSprites[i] = za::Sprite{.position = {xPos, yPos},
+                                    .scale = {scale, scale},
+                                    .textureRect = idleTextures[i].getRect()};
     }
+
+    currentSprite = idleSprites[0];
+    currentTexture = &idleTextures[0];
 }
 
 void Player::updateIdleAnimation() {
     if (lastPressed == "right") {
         for (int i = 0; i < 4; i++) {
-            idleSprites[i].setOrigin(sf::Vector2f(0.0f, 0.0f));
-            idleSprites[i].setScale(Constants::SCALE, Constants::SCALE);
+            idleSprites[i].origin = {0.0f, 0.0f};
+            idleSprites[i].scale = {Constants::SCALE_F, Constants::SCALE_F};
         }
     }
 
     if (lastPressed == "left") {
         for (int i = 0; i < 4; i++) {
-            idleSprites[i].setOrigin(sf::Vector2f(49.5f, 0.0f));
-            idleSprites[i].setScale(-Constants::SCALE, Constants::SCALE);
+            idleSprites[i].origin = {49.5f, 0.0f};
+            idleSprites[i].scale = {-Constants::SCALE_F, Constants::SCALE_F};
         }
     }
 
-    if (!sf::Keyboard::isKeyPressed(sf::Keyboard::Right) &&
-        !sf::Keyboard::isKeyPressed(sf::Keyboard::Left) &&
-        !sf::Keyboard::isKeyPressed(sf::Keyboard::Up) &&
-        !sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+    if (!za::Keyboard::isKeyPressed(za::Keyboard::Key::Right) &&
+        !za::Keyboard::isKeyPressed(za::Keyboard::Key::Left) &&
+        !za::Keyboard::isKeyPressed(za::Keyboard::Key::Up) &&
+        !za::Keyboard::isKeyPressed(za::Keyboard::Key::Down)) {
 
         aniCounter += 0.15;
 
@@ -71,6 +78,7 @@ void Player::updateIdleAnimation() {
 
         int frame = static_cast<int>(std::floor(aniCounter));
         currentSprite = idleSprites[frame];
+        currentTexture = &idleTextures[frame];
     }
 }
 
@@ -83,15 +91,16 @@ void Player::updateRunAnimation() {
 
     int frame = static_cast<int>(std::floor(aniCounter));
     currentSprite = runSprites[frame];
+    currentTexture = &runTextures[frame];
 }
 
 void Player::updateHitbox() {
     playerHitbox = currentSprite.getGlobalBounds();
 
-    playerHitbox.width -= 37;
-    playerHitbox.height -= 28;
-    playerHitbox.top += 25;
-    playerHitbox.left += 19;
+    playerHitbox.size.x -= 37;
+    playerHitbox.size.y -= 28;
+    playerHitbox.position.y += 25;
+    playerHitbox.position.x += 19;
 
 }
 
@@ -99,10 +108,10 @@ void Player::updateHitbox() {
 void Player::detectCollision(Enemy& enemy, Portal& portal) {
     playerHitbox = currentSprite.getGlobalBounds();
 
-    playerHitbox.width -= 37;
-    playerHitbox.height -= 28;
-    playerHitbox.top += 25;
-    playerHitbox.left += 19;
+    playerHitbox.size.x -= 37;
+    playerHitbox.size.y -= 28;
+    playerHitbox.position.y += 25;
+    playerHitbox.position.x += 19;
 
     // collision between enemy
 
@@ -126,17 +135,17 @@ void Player::resetPosition() {
 
 
 void Player::tick(Enemy& enemy, Portal& portal) {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+    if (za::Keyboard::isKeyPressed(za::Keyboard::Key::Up)) {
         yPos -= Constants::velocity + 5;
         updateHitbox();
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+    if (za::Keyboard::isKeyPressed(za::Keyboard::Key::Left)) {
         xPos -= Constants::velocity;
 
         for (int i = 0; i < 6; i++) {
-            runSprites[i].setOrigin(sf::Vector2f(49.5, 0.0f));
-            runSprites[i].setScale(-Constants::SCALE, Constants::SCALE);
+            runSprites[i].origin = {49.5f, 0.0f};
+            runSprites[i].scale = {-Constants::SCALE_F, Constants::SCALE_F};
         }
 
         updateHitbox();
@@ -145,12 +154,12 @@ void Player::tick(Enemy& enemy, Portal& portal) {
         lastPressed = "left";
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+    if (za::Keyboard::isKeyPressed(za::Keyboard::Key::Right)) {
         xPos += Constants::velocity;
 
         for (int i = 0; i < 6; i++) {
-            runSprites[i].setOrigin(sf::Vector2f(0.0f, 0.0f));
-            runSprites[i].setScale(Constants::SCALE, Constants::SCALE);
+            runSprites[i].origin = {0.0f, 0.0f};
+            runSprites[i].scale = {Constants::SCALE_F, Constants::SCALE_F};
         }
 
         updateHitbox();
@@ -180,11 +189,11 @@ void Player::tick(Enemy& enemy, Portal& portal) {
 
     updateIdleAnimation();
 
-    currentSprite.setPosition(sf::Vector2f(xPos, yPos));
+    currentSprite.position = {xPos, yPos};
 
     detectCollision(enemy, portal);
 }
 
-void Player::render(sf::RenderWindow& window) {
-    window.draw(currentSprite);
+void Player::render(za::RenderWindow& window) {
+    window.draw(currentSprite, {.texture = currentTexture});
 }

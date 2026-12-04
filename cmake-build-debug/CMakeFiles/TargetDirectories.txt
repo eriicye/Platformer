@@ -1,3 +1,0 @@
-C:/Users/ericy/OneDrive/Documents/Coding projects/C++/Platformer/cmake-build-debug/CMakeFiles/Platformer.dir
-C:/Users/ericy/OneDrive/Documents/Coding projects/C++/Platformer/cmake-build-debug/CMakeFiles/edit_cache.dir
-C:/Users/ericy/OneDrive/Documents/Coding projects/C++/Platformer/cmake-build-debug/CMakeFiles/rebuild_cache.dir
